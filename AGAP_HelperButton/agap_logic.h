@@ -156,6 +156,13 @@ struct Masks {
   uint8_t a, c, ka, kc;  // onA/onC/kickA/kickC, as written into the ISR's volatiles
 };
 
+// All channels as one word: bit i is channel i. 32 bits cover the 30 channels
+// of the fretboard (6 strings x 5 frets); the sketch splits it across ports.
+struct Mask32 {
+  uint32_t on;    // channels driven at all (kicking or holding)
+  uint32_t kick;  // channels in the full-power kick phase
+};
+
 template <uint8_t N>
 class ChannelDriver {
  public:
@@ -179,6 +186,22 @@ class ChannelDriver {
       time_[i] = startAt;
     }
     refresh_[i] = now;
+  }
+
+  // Like press(), but refuses to energise one more channel than maxActive
+  // allows (power-supply and heat limit). A channel that is already on can
+  // always be refreshed. Returns false, changing nothing, when refused.
+  bool tryPress(uint8_t i, uint32_t startAt, uint32_t now, uint8_t maxActive) {
+    if (state_[i] == ChanState::OFF && activeCount() >= maxActive) return false;
+    press(i, startAt, now);
+    return true;
+  }
+
+  // Channels that are pending, kicking or holding.
+  uint8_t activeCount() const {
+    uint8_t n = 0;
+    for (uint8_t i = 0; i < N; i++) if (state_[i] != ChanState::OFF) n++;
+    return n;
   }
 
   // Takes effect for any kick that starts or is still running afterwards.
@@ -241,6 +264,20 @@ class ChannelDriver {
     return m;
   }
 
+  // Same split as computeMasks(), as one 32-bit word each (N <= 32).
+  Mask32 computeMask32() const {
+    Mask32 m{0, 0};
+    for (uint8_t i = 0; i < N; i++) {
+      if (state_[i] == ChanState::KICK) {
+        m.on |= (uint32_t)1 << i;
+        m.kick |= (uint32_t)1 << i;
+      } else if (state_[i] == ChanState::HOLD) {
+        m.on |= (uint32_t)1 << i;
+      }
+    }
+    return m;
+  }
+
  private:
   static void setBit(uint8_t i, uint8_t& a, uint8_t& c) {
     if (i < 8) a |= (uint8_t)(1u << i);
@@ -261,24 +298,29 @@ class ChannelDriver {
 // Servo write), this class only decides the order and timing.
 class Strummer {
  public:
-  void start(bool down, uint32_t startAt, uint8_t gapMs) {
+  // mask: bit s set = string s (0 = low E) is plucked. Strings that are not
+  // sounding (muted in a chord) are skipped without spending a gap on them.
+  void start(bool down, uint32_t startAt, uint8_t gapMs, uint8_t mask = 0x3F) {
     down_ = down;
     idx_ = 0;
     gap_ = gapMs;
     nextAt_ = startAt;
+    mask_ = mask & 0x3F;
     active_ = true;
   }
 
   int8_t update(uint32_t now) {
     if (!active_ || (int32_t)(now - nextAt_) < 0) return -1;
-    if (idx_ >= 6) {
-      active_ = false;
-      return -1;
+    while (idx_ < 6) {
+      uint8_t s = down_ ? idx_ : (uint8_t)(5 - idx_);
+      idx_++;
+      if (mask_ & (1u << s)) {
+        nextAt_ = now + gap_;
+        return (int8_t)s;
+      }
     }
-    uint8_t s = down_ ? idx_ : (uint8_t)(5 - idx_);
-    idx_++;
-    nextAt_ = now + gap_;
-    return (int8_t)s;
+    active_ = false;
+    return -1;
   }
 
   void stop() { active_ = false; }
@@ -288,6 +330,7 @@ class Strummer {
   bool down_ = false;
   uint8_t idx_ = 0;
   uint8_t gap_ = 0;
+  uint8_t mask_ = 0x3F;
   uint32_t nextAt_ = 0;
   bool active_ = false;
 };
