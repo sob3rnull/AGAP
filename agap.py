@@ -52,7 +52,7 @@ CHANNEL_PINS = ["D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D37", "
 
 
 FRET_POSITIONS = ((1, 3), (5, 3), (2, 3), (3, 2), (5, 2),
-                  (2, 2), (1, 2), (6, 2), (6, 1), (5, 1))  # channels D8-D17
+                  (2, 2), (4, 2), (6, 2), (6, 1), (5, 1))  # channels D8-D17
 
 
 def fret_channel(string_number, fret):
@@ -374,11 +374,11 @@ def diagnose_fretboard(banner, ver_lines, version, session):
             "This build uses ten mapped positions on frets 1-3. Re-flash `python agap.py flash`.")
 
     shown = session.ask("SHOW Bm")
-    if any("x 2 0 x 0 2" in l for l in shown):
-        add("ok", "On-board chord search", "Bm gives x 2 0 x 0 2 using installed positions.", "")
+    if any("x 2 0 x 0 x" in l for l in shown):
+        add("ok", "On-board chord search", "Bm gives x 2 0 x 0 x using installed positions.", "")
     else:
         add("fail", "On-board chord search", "SHOW Bm gave: %s" % (" | ".join(shown) or "nothing"),
-            "Expected x 2 0 x 0 2. The board disagrees with the ten-channel profile; re-flash, "
+            "Expected x 2 0 x 0 x. The board disagrees with the ten-channel profile; re-flash, "
             "and if it persists send logs/ to whoever maintains the firmware.")
 
     status = session.ask("STATUS")

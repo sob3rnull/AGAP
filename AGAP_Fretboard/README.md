@@ -70,7 +70,7 @@ diode across the coil) and a supply sized for the actual coils and drivers.
 | Plate (fret) | String 6 (low E) | 5 | 4 | 3 | 2 | 1 (high e) |
 |---|---|---|---|---|---|---|
 | 1 | ch 8: D16 | ch 9: D17 | — | — | — | — |
-| 2 | ch 7: D15 | ch 4: D12 | — | ch 3: D11 | ch 5: D13 | ch 6: D14 |
+| 2 | ch 7: D15 | ch 4: D12 | ch 6: D14 | ch 3: D11 | ch 5: D13 | — |
 | 3 | — | ch 1: D9 | — | — | ch 2: D10 | ch 0: D8 |
 
 The PWM writer maps D8–D17 across PORT H/B/J. `python agap.py bringup`

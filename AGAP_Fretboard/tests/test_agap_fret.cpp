@@ -54,10 +54,10 @@ static void test_channels_match_native_wiring() {
 
 static void test_only_installed_positions_have_channels() {
   CHECK_EQ(fretChannel(5, 3), 0);  // high e, fret 3, D8
-  CHECK_EQ(fretChannel(5, 2), 6);  // high e, fret 2, D14
+  CHECK_EQ(fretChannel(2, 2), 6);  // D string, fret 2, D14
   CHECK_EQ(fretChannel(0, 1), 8);  // low E, fret 1, D16
   CHECK_EQ(fretChannel(1, 1), 9);  // A string, fret 1, D17
-  CHECK_EQ(fretChannel(2, 2), -1); // D string has no fret-2 actuator
+  CHECK_EQ(fretChannel(5, 2), -1); // high e has no fret-2 actuator
   CHECK_EQ(fretChannel(3, 1), -1); // G string has no fret-1 actuator
 }
 

@@ -116,7 +116,7 @@ static void s_show_moves_nothing() {
   send("SHOW Bm");
   run(500);
   auto out = take();
-  CHECK_MSG(has(out, "Bm -> x 2 0 x 0 2  (cost 18)"), "%s", joined(out).c_str());
+  CHECK_MSG(has(out, "Bm -> x 2 0 x 0 x  (cost 31)"), "%s", joined(out).c_str());
   CHECK(pins().on == 0);
   CHECK(sim::servoWrites().size() == before);
   send("SHOW Zz");

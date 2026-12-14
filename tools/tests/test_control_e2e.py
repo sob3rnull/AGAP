@@ -60,7 +60,7 @@ def tearDownModule():
 
 
 NATIVE_CHANNELS = {(1, 3): 0, (5, 3): 1, (2, 3): 2, (3, 2): 3, (5, 2): 4,
-                   (2, 2): 5, (1, 2): 6, (6, 2): 7, (6, 1): 8, (5, 1): 9}
+                   (2, 2): 5, (4, 2): 6, (6, 2): 7, (6, 1): 8, (5, 1): 9}
 
 
 def mask_for(fingering):
@@ -214,11 +214,11 @@ class TestToolAgainstTheRealFirmware(unittest.TestCase):
         rc, human, sent = self.w.run("chord", "Bm")
         self.assertEqual(rc, 0, human)
         self.assertEqual(sent, ["CHORD Bm"])
-        self.assertIn("Bm -> x 2 0 x 0 2  (cost 18)", human)
+        self.assertIn("Bm -> x 2 0 x 0 x  (cost 31)", human)
         self.assertEqual(human.count("@"), 1, human)                   # one mark per pressed coil
         self.assertIn("E  A  D  G  B  e", human)
-        self.assertEqual(self.w.wait_pins(lambda m: m == mask_for("x 2 0 x 0 2"), "the Bm coils"),
-                         mask_for("x 2 0 x 0 2"))
+        self.assertEqual(self.w.wait_pins(lambda m: m == mask_for("x 2 0 x 0 x"), "the Bm coils"),
+                         mask_for("x 2 0 x 0 x"))
 
     def test_show_draws_without_moving_anything(self):
         rc, human, sent = self.w.run("show", "F#m7")

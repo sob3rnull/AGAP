@@ -65,8 +65,8 @@ class FakeBoard:
                            else "10 channels on frets 1-3, at most 6 coils at once")
             else:
                 # fretbadsolver answers like the older three-fret search: a wrong build for this board
-                self._push("Bm -> x 2 0 x 0 x  (cost 31)" if self.mode == "fretbadsolver"
-                           else "Bm -> x 2 0 x 0 2  (cost 18)")
+                self._push("Bm -> x 2 0 x 0 2  (cost 18)" if self.mode == "fretbadsolver"
+                           else "Bm -> x 2 0 x 0 x  (cost 31)")
             return
         if word == "VERSION":
             self._push("ERR unknown command, type HELP" if self.mode == "old" else "AGAP-helper-button fw 0.4 built test")
@@ -483,8 +483,8 @@ class TestFretboardTables(unittest.TestCase):
         self.assertEqual(agap.fret_channel(6, 1), 8)    # low E, fret 1 = D16
         self.assertEqual(agap.fret_channel(1, 1), -1)   # no high e fret 1
         self.assertEqual(agap.fret_channel(6, 2), 7)    # D15
-        self.assertEqual(agap.fret_channel(1, 2), 6)    # high e, fret 2 = D14
-        self.assertEqual(agap.fret_channel(4, 2), -1)   # no D string fret 2
+        self.assertEqual(agap.fret_channel(4, 2), 6)    # D string, fret 2 = D14
+        self.assertEqual(agap.fret_channel(1, 2), -1)   # no high e fret 2
         self.assertEqual(agap.fret_channel(1, 3), 0)    # D8
 
     def test_pins_are_all_distinct_and_match_the_header_table(self):
