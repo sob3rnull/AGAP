@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Every use requires credit to Zwe Nyi Nyar with the project title and repository URL. See LICENSE."
+title: "AGAP (Arduino Guitar Auto Player)"
+type: software
+authors:
+  - name: "Zwe Nyi Nyar"
+    website: "https://github.com/sob3rnull"
+  - name: "AGAP contributors"
+    website: "https://github.com/sob3rnull/AGAP/graphs/contributors"
+repository-code: "https://github.com/sob3rnull/AGAP"
+url: "https://github.com/sob3rnull/AGAP"
+license-url: "https://github.com/sob3rnull/AGAP/blob/main/LICENSE"

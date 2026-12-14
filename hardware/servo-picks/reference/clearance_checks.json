@@ -1,0 +1,20 @@
+[
+  {
+    "test": "Fixed solids excluding stock horns and original moving clamps",
+    "intersections_over_0_01_mm3": []
+  },
+  {
+    "test": "17 sweep samples per pick, -8 to +8 degrees, nominal positioning",
+    "intersections_over_0_01_mm3": []
+  },
+  {
+    "test": "Conservative same-row opposing arm sweeps at nominal 20 mm pitch",
+    "minimum_bound_gap_mm": 3.449
+  },
+  {
+    "test": "Flexible tip clearance to next string at +/-8 deg",
+    "nominal_center_spacing_mm": 10,
+    "tip_half_width_mm": 2,
+    "maximum_tip_edge_x_mm": 7.13
+  }
+]

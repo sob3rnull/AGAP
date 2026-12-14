@@ -1,0 +1,103 @@
+{
+  "printable_files": 16,
+  "all_reloaded_meshes_pass": true,
+  "originals_byte_preserved": true,
+  "files": [
+    {
+      "file": "01_LH_base_adapter.stl",
+      "sha256": "858ec7b61d0aaa0b5306298492010cea18c16f79f11dbe75205026dba3328e73",
+      "triangles": 1312,
+      "volume_mm3": 10969.909
+    },
+    {
+      "file": "01_RH_base_adapter.stl",
+      "sha256": "4b21e82a6e32cd3396d167d29ef14fb81dcc78e2031683e85878e464d9214256",
+      "triangles": 1312,
+      "volume_mm3": 10969.909
+    },
+    {
+      "file": "02_central_deck.stl",
+      "sha256": "cee7bbef6c1637ce0b766bd324e3bbe01f540773c88e4d8df3b062181d6faa84",
+      "triangles": 6410,
+      "volume_mm3": 53238.097
+    },
+    {
+      "file": "03_servo_pod.stl",
+      "sha256": "6a220753e6ae20de1f3cb348d911c9ba2da9e05a3f47f72a0f69521e9d3442ad",
+      "triangles": 716,
+      "volume_mm3": 6805.965
+    },
+    {
+      "file": "04_adjustable_pick_arm.stl",
+      "sha256": "d91360567e83c73cd1c439d6d1bee688ddeb40f1d40ba04e5db9f8843bf23f2c",
+      "triangles": 1616,
+      "volume_mm3": 554.636
+    },
+    {
+      "file": "05_pick_clamp_cap.stl",
+      "sha256": "76c08394aacc53e878c0358729ba9d7f4cd9e027fc1bf422ccfd137831af081c",
+      "triangles": 822,
+      "volume_mm3": 197.189
+    },
+    {
+      "file": "06_single_pod_test_base.stl",
+      "sha256": "eef505dca7fdaee61ca0a2b99270c07fa10bb2bbf6ac5a691a9c045715374b2e",
+      "triangles": 548,
+      "volume_mm3": 5815.607
+    },
+    {
+      "file": "07_padded_leveling_foot.stl",
+      "sha256": "c1ad929f843e8e6923e09e7b799b0fdba8cb4f2089c2d776154379ec5445b750",
+      "triangles": 508,
+      "volume_mm3": 711.244
+    },
+    {
+      "file": "08_Hole Clip 1.stl",
+      "sha256": "8148f6fe80f9e982ece989340bad6e35c67100319af83a9a7a84c67ef0a5136b",
+      "triangles": 1320,
+      "volume_mm3": 1381.302
+    },
+    {
+      "file": "08_Hole Clip 2.stl",
+      "sha256": "bfc255d14e8693eb56b64d97d43a8770ed41faf5718ee097b6a9d9da74497064",
+      "triangles": 1320,
+      "volume_mm3": 1381.317
+    },
+    {
+      "file": "08_Hole Clip 3.stl",
+      "sha256": "bfc255d14e8693eb56b64d97d43a8770ed41faf5718ee097b6a9d9da74497064",
+      "triangles": 1320,
+      "volume_mm3": 1381.317
+    },
+    {
+      "file": "08_Hole Clip 4.stl",
+      "sha256": "d2cbea57892d18b5dd10b19016b9a1b0cad4ca700cfa08cc8099fcdeeb50d162",
+      "triangles": 1320,
+      "volume_mm3": 1381.302
+    },
+    {
+      "file": "08_Hole Slide 1.stl",
+      "sha256": "0221806d1deea95a60a03d7f2186e5e945851e172a614b64122671212cd576fe",
+      "triangles": 4034,
+      "volume_mm3": 5954.428
+    },
+    {
+      "file": "08_Hole Slide 2.stl",
+      "sha256": "0221806d1deea95a60a03d7f2186e5e945851e172a614b64122671212cd576fe",
+      "triangles": 4034,
+      "volume_mm3": 5954.428
+    },
+    {
+      "file": "08_LH Base.stl",
+      "sha256": "680e10880abcb0a9c5ef6c80a17e19164345b75aa26dd0add0b76094bf3976bb",
+      "triangles": 2452,
+      "volume_mm3": 10822.118
+    },
+    {
+      "file": "08_RH Base.stl",
+      "sha256": "f76e8a6f0e66b78924fe7f88e409ec7927b7241608f441d3842a67d514aa15a3",
+      "triangles": 2544,
+      "volume_mm3": 10819.329
+    }
+  ]
+}

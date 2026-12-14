@@ -1,0 +1,18 @@
+# Exported by three-d-stage
+newmtl petg_charcoal
+Kd 0.0685 0.0704 0.0802
+Ks 0.2000 0.2000 0.2000
+Ns 76
+d 1.0000
+
+newmtl brass_grub_screw
+Kd 0.5457 0.3515 0.0844
+Ks 0.2000 0.2000 0.2000
+Ns 124
+d 1.0000
+
+newmtl steel_dowel
+Kd 0.4851 0.5089 0.5457
+Ks 0.2000 0.2000 0.2000
+Ns 132
+d 1.0000

@@ -1,5 +1,7 @@
 # AGAP test plan and test report
 
+> **Historical reference.** The [current firmware](../AGAP_Fretboard/README.md) uses ten solenoids on frets 1–3. Use its channel map and manual for the bench build. Earlier design assumptions and test results below apply to the versions described.
+
 Two phases. Phase 1 is automated and runs on a PC with no hardware; it has been
 done and is summarised below, with the bugs it found. Phase 2 needs the real
 robot and has **not been started**: it is written as an ordered checklist with

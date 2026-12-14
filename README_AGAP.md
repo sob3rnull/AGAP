@@ -1,5 +1,7 @@
 # AGAP — Automated Guitar Player
 
+> **Historical reference.** The [current firmware](./AGAP_Fretboard/README.md) uses ten solenoids on frets 1–3. Use its channel map and manual for the bench build. Earlier design assumptions and test results below apply to the versions described.
+
 **Project owner:** Zwe Zwe / Zwe Nyi Nyar  
 **Status updated:** 7 October 2026  
 **Current stage:** Chord-helper measurement and fretting prototype development
@@ -77,18 +79,18 @@ Paths below are relative to this README, which sits in the workspace's `outputs`
 
 | File or directory | Purpose |
 | --- | --- |
-| [Measured helper base — 3MF](AGAP-measured-chord-helper/Chord-helper-base.3mf) | Simplified measured base; open in 3D Builder |
-| [Measured helper base — STL](AGAP-measured-chord-helper/Chord-helper-base.stl) | Same base geometry in mesh format |
-| [Measurement record](AGAP-measured-chord-helper/measurements.json) | Dimensions, inferred side thickness and omitted features |
-| [Adjustable fixture assembly](AGAP-adjustable-fretting-prototype/AGAP-Fretting-Prototype-ASSEMBLY.3mf) | Seven separately selectable rigid objects for one-button testing |
-| [3D Builder fixture copy](AGAP-adjustable-fretting-prototype/AGAP-Fretting-Prototype-3DBuilder.3mf) | Alternate filename for the fixture assembly |
-| [Fixture parts scene](AGAP-adjustable-fretting-prototype/AGAP-Fretting-Prototype-PARTS.3mf) | Spread-out inspection scene; not a single printer-bed layout |
+| Measured helper base — 3MF (`AGAP-measured-chord-helper/Chord-helper-base.3mf`) | Simplified measured base; open in 3D Builder |
+| Measured helper base — STL (`AGAP-measured-chord-helper/Chord-helper-base.stl`) | Same base geometry in mesh format |
+| Measurement record (`AGAP-measured-chord-helper/measurements.json`) | Dimensions, inferred side thickness and omitted features |
+| Adjustable fixture assembly (`AGAP-adjustable-fretting-prototype/AGAP-Fretting-Prototype-ASSEMBLY.3mf`) | Seven separately selectable rigid objects for one-button testing |
+| 3D Builder fixture copy (`AGAP-adjustable-fretting-prototype/AGAP-Fretting-Prototype-3DBuilder.3mf`) | Alternate filename for the fixture assembly |
+| Fixture parts scene (`AGAP-adjustable-fretting-prototype/AGAP-Fretting-Prototype-PARTS.3mf`) | Spread-out inspection scene; not a single printer-bed layout |
 | `AGAP-adjustable-fretting-prototype/STL-parts/` | Individual fixture meshes and optional contact-shoe variants |
-| [Fixture instructions](AGAP-adjustable-fretting-prototype/READ-ME-FIRST.md) | Assembly, indicative hardware, print suggestions and first-test procedure |
-| [Fixture dimensions](AGAP-adjustable-fretting-prototype/prototype-dimensions.json) | Nominal fixture dimensions and unknown hardware fields |
-| [Fixture mesh validation](AGAP-adjustable-fretting-prototype/mesh-validation.json) | Recorded geometric checks; not physical test evidence |
-| [Fixture preview](AGAP-adjustable-fretting-prototype/prototype-preview.png) | Previously captured 3D Builder assembly view |
-| [Fixture ZIP](AGAP-Fretting-Prototype.zip) | Existing fixture package; does not include the later measured helper base or this README |
+| Fixture instructions (`AGAP-adjustable-fretting-prototype/READ-ME-FIRST.md`) | Assembly, indicative hardware, print suggestions and first-test procedure |
+| Fixture dimensions (`AGAP-adjustable-fretting-prototype/prototype-dimensions.json`) | Nominal fixture dimensions and unknown hardware fields |
+| Fixture mesh validation (`AGAP-adjustable-fretting-prototype/mesh-validation.json`) | Recorded geometric checks; not physical test evidence |
+| Fixture preview (`AGAP-adjustable-fretting-prototype/prototype-preview.png`) | Previously captured 3D Builder assembly view |
+| Fixture ZIP (`AGAP-Fretting-Prototype.zip`) | Existing fixture package; does not include the later measured helper base or this README |
 
 The measured base and adjustable fixture are **separate models**. They have not yet been combined into a checked assembly with the real solenoid, helper buttons and guitar.
 

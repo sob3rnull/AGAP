@@ -1,14 +1,7 @@
 name: Deploy ChordAI web page
 
-# Deploys on every push that changes the page, and can be run by hand.
-# Needs repo Settings -> Pages -> Source: "GitHub Actions" (set once).
+# Opt in after configuring GitHub Pages.
 on:
-  push:
-    branches: [main]
-    paths:
-      - "ChordAI/web/index.html"
-      - "ChordAI/web/chord_ai.js"
-      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:

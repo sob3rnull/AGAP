@@ -8,7 +8,7 @@ This firmware replaces the earlier 10-button chord-helper build
 ([`../AGAP_HelperButton`](../AGAP_HelperButton), kept for reference).
 
 ```
-CHORD C  ->  on-board search  ->  x 3 x 0 x 0  ->  press 1 solenoid
+CHORD C  ->  on-board search  ->  x 3 2 0 x 0  ->  press 2 solenoids
 ```
 
 **New to this build? Start with [`USER_MANUAL.md`](USER_MANUAL.md)** (flash, check,

@@ -1,0 +1,515 @@
+[
+  {
+    "file": "Guitar Pick Cutout.STL",
+    "faces": 196,
+    "bounds": [
+      [
+        158.9534,
+        83.9768,
+        422.954
+      ],
+      [
+        159.7034,
+        112.58,
+        438.954
+      ]
+    ],
+    "watertight": true,
+    "retained": false,
+    "sha256": "bdb7fac81a52c5825c65d25bf7e6f0cf79a27f6cd9cd1f4f08278649837f0541"
+  },
+  {
+    "file": "Hole Clip 1.STL",
+    "faces": 1320,
+    "bounds": [
+      [
+        143.568,
+        66.08,
+        472.856
+      ],
+      [
+        157.1415,
+        85.58,
+        490.7639
+      ]
+    ],
+    "watertight": true,
+    "retained": true,
+    "sha256": "12e22b6ba33d5fc62d429aa04bf2c4c4cce4003dd53a38a0741ac8b53e69676c"
+  },
+  {
+    "file": "Hole Clip 2.STL",
+    "faces": 1320,
+    "bounds": [
+      [
+        219.0913,
+        66.08,
+        472.856
+      ],
+      [
+        232.6648,
+        85.58,
+        490.7639
+      ]
+    ],
+    "watertight": true,
+    "retained": true,
+    "sha256": "735928badc567c3ee6be69c1aec745da9adf82a2e77483b3386087b1411c1b10"
+  },
+  {
+    "file": "Hole Clip 3.STL",
+    "faces": 1320,
+    "bounds": [
+      [
+        219.0913,
+        66.08,
+        472.856
+      ],
+      [
+        232.6648,
+        85.58,
+        490.7639
+      ]
+    ],
+    "watertight": true,
+    "retained": true,
+    "sha256": "735928badc567c3ee6be69c1aec745da9adf82a2e77483b3386087b1411c1b10"
+  },
+  {
+    "file": "Hole Clip 4.STL",
+    "faces": 1320,
+    "bounds": [
+      [
+        219.0913,
+        66.08,
+        418.1441
+      ],
+      [
+        232.6648,
+        85.58,
+        436.052
+      ]
+    ],
+    "watertight": true,
+    "retained": true,
+    "sha256": "f375554a2f9ef47f46db7820408c8547536f8045969ace43628baac359960db0"
+  },
+  {
+    "file": "Hole Slide 1.STL",
+    "faces": 4034,
+    "bounds": [
+      [
+        222.7655,
+        77.58,
+        419.4008
+      ],
+      [
+        293.3664,
+        88.58,
+        489.5073
+      ]
+    ],
+    "watertight": true,
+    "retained": true,
+    "sha256": "6fdc3bf9013ccc4d23586d5549c38e2c3c93a2dd41acf885ef435d85a3e89df5"
+  },
+  {
+    "file": "Hole Slide 2.STL",
+    "faces": 4034,
+    "bounds": [
+      [
+        222.7655,
+        77.58,
+        419.4008
+      ],
+      [
+        293.3664,
+        88.58,
+        489.5073
+      ]
+    ],
+    "watertight": true,
+    "retained": true,
+    "sha256": "6fdc3bf9013ccc4d23586d5549c38e2c3c93a2dd41acf885ef435d85a3e89df5"
+  },
+  {
+    "file": "LH Base.STL",
+    "faces": 2550,
+    "bounds": [
+      [
+        74.8664,
+        76.08,
+        434.454
+      ],
+      [
+        141.2016,
+        89.08,
+        474.454
+      ]
+    ],
+    "watertight": false,
+    "retained": true,
+    "sha256": "02c98a8b6c4f581839d100ff1a4850d74fcb75c743e024a1f46e039b8a15c616"
+  },
+  {
+    "file": "LH Fwd Foot.STL",
+    "faces": 7658,
+    "bounds": [
+      [
+        145.1173,
+        76.08,
+        383.9607
+      ],
+      [
+        158.1176,
+        89.08,
+        391.9607
+      ]
+    ],
+    "watertight": true,
+    "retained": false,
+    "sha256": "4d1020a8d8fad759418b5f45640ab20e9a229f5a354a0cb1076884bbb3413eff"
+  },
+  {
+    "file": "LH Main Cover.STL",
+    "faces": 16600,
+    "bounds": [
+      [
+        132.5294,
+        106.08,
+        375.9607
+      ],
+      [
+        188.1164,
+        117.08,
+        542.454
+      ]
+    ],
+    "watertight": false,
+    "retained": false,
+    "sha256": "e35e46d76dabefb7d93a7dad339ea75c7239bd9e812b9bbf8c58bf8c9aa82dd3"
+  },
+  {
+    "file": "LH Mid Section.STL",
+    "faces": 22974,
+    "bounds": [
+      [
+        74.8664,
+        89.08,
+        375.9607
+      ],
+      [
+        188.1164,
+        109.4147,
+        542.454
+      ]
+    ],
+    "watertight": true,
+    "retained": false,
+    "sha256": "c67b14831d8d694bcc97d5cd55b76bde621ec1a4ac92cdd45c1dfcc1d5896597"
+  },
+  {
+    "file": "LH Side Cover.STL",
+    "faces": 20408,
+    "bounds": [
+      [
+        74.8664,
+        106.08,
+        433.4894
+      ],
+      [
+        135.8517,
+        110.7,
+        475.4186
+      ]
+    ],
+    "watertight": true,
+    "retained": false,
+    "sha256": "650bfe753f9efa3acbdfa9415d4eda7d57354af24801b4a47919395326134f82"
+  },
+  {
+    "file": "Microswitch Mounting Block.STL",
+    "faces": 1204,
+    "bounds": [
+      [
+        230.6164,
+        91.08,
+        447.704
+      ],
+      [
+        251.6164,
+        96.08,
+        465.704
+      ]
+    ],
+    "watertight": true,
+    "retained": false,
+    "sha256": "095a1e8e459da95db83362ecb582b3a0058c545d4fed4936f09acac032410d64"
+  },
+  {
+    "file": "Motor Arm.STL",
+    "faces": 2256,
+    "bounds": [
+      [
+        168.6541,
+        114.4147,
+        408.9547
+      ],
+      [
+        200.1157,
+        118.4147,
+        446.327
+      ]
+    ],
+    "watertight": true,
+    "retained": false,
+    "sha256": "c5c8c3a97164bf9480d045d5e992a45314ca743a48df8f5d153a4f9d3e65eef3"
+  },
+  {
+    "file": "Pick Box Bottom.STL",
+    "faces": 2402,
+    "bounds": [
+      [
+        73.625,
+        24.88,
+        0.35
+      ],
+      [
+        95.3115,
+        39.88,
+        36.3477
+      ]
+    ],
+    "watertight": true,
+    "retained": false,
+    "sha256": "940dc9e20529836bbe5fd29400e03338e25f1ea0b149f17018e95af9feb43da1"
+  },
+  {
+    "file": "Pick Box Shim (Use 3D Slicer to vary height if needed).STL",
+    "faces": 1020,
+    "bounds": [
+      [
+        25.0022,
+        40.88,
+        0.2
+      ],
+      [
+        35.0022,
+        41.88,
+        21.2
+      ]
+    ],
+    "watertight": true,
+    "retained": false,
+    "sha256": "11d845998894fbbdf59edde85a729a7f2ab23f37a866886a19d86be1ac16fbfa"
+  },
+  {
+    "file": "Pick Box Slide.STL",
+    "faces": 1052,
+    "bounds": [
+      [
+        0.5,
+        20.38,
+        20.35
+      ],
+      [
+        160.5,
+        24.88,
+        37.1
+      ]
+    ],
+    "watertight": true,
+    "retained": false,
+    "sha256": "a038b7d3190f8be1ce8c62d65899ca4d1cdbd150c78bfb0f910bec96dee9d936"
+  },
+  {
+    "file": "Pick Box Top.STL",
+    "faces": 1904,
+    "bounds": [
+      [
+        73.625,
+        30.88,
+        0.35
+      ],
+      [
+        93.375,
+        40.88,
+        36.35
+      ]
+    ],
+    "watertight": true,
+    "retained": false,
+    "sha256": "14fca49f5ab9d91cad5b35886e29dc30c515b5642be5c2c04c31c37079992891"
+  },
+  {
+    "file": "Rear Foot.STL",
+    "faces": 2374,
+    "bounds": [
+      [
+        101.472,
+        6.5462,
+        516.454
+      ],
+      [
+        127.4664,
+        23.0462,
+        532.454
+      ]
+    ],
+    "watertight": true,
+    "retained": false,
+    "sha256": "eaa2d7c7d2d8c48c095ef3b8a228fcb1ff787ae5c2577e06e498fe7a6d83997c"
+  },
+  {
+    "file": "RH Base (has small cuttout for microswitch screw).STL",
+    "faces": 2642,
+    "bounds": [
+      [
+        235.0312,
+        76.08,
+        434.454
+      ],
+      [
+        301.3664,
+        89.08,
+        474.454
+      ]
+    ],
+    "watertight": false,
+    "retained": true,
+    "sha256": "cf6f525f607a9b3a174b768565897200c308f3e7f7e67a39d38445733d0b9d18"
+  },
+  {
+    "file": "RH Fwd Foot.STL",
+    "faces": 7658,
+    "bounds": [
+      [
+        218.1152,
+        76.08,
+        383.9607
+      ],
+      [
+        231.1155,
+        89.08,
+        391.9607
+      ]
+    ],
+    "watertight": true,
+    "retained": false,
+    "sha256": "c608b0a4d22e9e4fc3bf5d3767cfe2ba58bfa1407b16e3c1ece8968f66816ef2"
+  },
+  {
+    "file": "RH Main Cover.STL",
+    "faces": 16676,
+    "bounds": [
+      [
+        188.1164,
+        106.08,
+        375.9607
+      ],
+      [
+        243.7034,
+        117.08,
+        542.454
+      ]
+    ],
+    "watertight": false,
+    "retained": false,
+    "sha256": "6ca92f2df8864d0be48582c4e37b38b01d578a65f8da6bb4068b6d9eceaec3fd"
+  },
+  {
+    "file": "RH Mid Section.STL",
+    "faces": 12134,
+    "bounds": [
+      [
+        188.1164,
+        89.08,
+        375.9607
+      ],
+      [
+        301.3664,
+        109.63,
+        542.454
+      ]
+    ],
+    "watertight": false,
+    "retained": false,
+    "sha256": "df7bc138bd82a3903694ef52be80dcf85a1910eeb0c6d01caac88c1a0ff455e8"
+  },
+  {
+    "file": "RH Side Cover.STL",
+    "faces": 19510,
+    "bounds": [
+      [
+        240.3811,
+        106.08,
+        433.4894
+      ],
+      [
+        301.3664,
+        110.7,
+        475.4186
+      ]
+    ],
+    "watertight": true,
+    "retained": false,
+    "sha256": "6f81c5ef465f8d3f69a006e92e8cf7c012c17589d09242c5448d2d780d2745ce"
+  },
+  {
+    "file": "Slide Cover.STL",
+    "faces": 16384,
+    "bounds": [
+      [
+        137.1182,
+        161.7176,
+        399.6063
+      ],
+      [
+        239.1145,
+        166.7093,
+        461.9607
+      ]
+    ],
+    "watertight": true,
+    "retained": false,
+    "sha256": "edddddc0479cf69849a37d20cfa27593b3a9611c662962b4970421674abdd64a"
+  },
+  {
+    "file": "Stepper Driver Bracket.STL",
+    "faces": 604,
+    "bounds": [
+      [
+        0.2927,
+        27.38,
+        43.0
+      ],
+      [
+        21.04,
+        29.38,
+        54.9956
+      ]
+    ],
+    "watertight": true,
+    "retained": false,
+    "sha256": "6b37b1e24ee1c4044dd5dca41ae28ae66052ea457964469930fe91b9f9210737"
+  },
+  {
+    "file": "String Shims (Use 3D Slicer to vary height if needed).STL",
+    "faces": 48,
+    "bounds": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        26.0,
+        0.9,
+        7.0
+      ]
+    ],
+    "watertight": true,
+    "retained": false,
+    "sha256": "67ea05d2e39ca9b89d38f4df8a2b6f16b6c25132c996d1f0303400b4323de83e"
+  }
+]

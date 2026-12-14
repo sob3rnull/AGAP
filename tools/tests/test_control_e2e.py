@@ -246,9 +246,9 @@ class TestToolAgainstTheRealFirmware(unittest.TestCase):
     def test_raw_fingering_is_drawn_too(self):
         rc, human, sent = self.w.run("raw", "x", "3", "2", "0", "x", "0")
         self.assertEqual(rc, 0, human)
-        self.assertEqual(sent, ["RAW x 3 x 0 x 0"])
+        self.assertEqual(sent, ["RAW x 3 2 0 x 0"])
         self.assertEqual(human.count("@"), 2)
-        self.w.wait_pins(lambda m: m == mask_for("x 3 x 0 x 0"), "the raw fingering pressed")
+        self.w.wait_pins(lambda m: m == mask_for("x 3 2 0 x 0"), "the raw fingering pressed")
 
     def test_a_chord_the_firmware_refuses_gives_a_nonzero_exit_code(self):
         rc, human, sent = self.w.run("chord", "Czzz")           # a legal-looking name the solver does not know

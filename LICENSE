@@ -1,0 +1,59 @@
+AGAP Attribution License, version 1.0
+14 December 2026
+
+Copyright (c) 2023-2026 Zwe Nyi Nyar and the AGAP contributors.
+Each contributor retains rights in their own work.
+
+1. Scope and permission
+
+This license covers the original AGAP software, firmware, designs,
+documentation and media in this repository (the "Materials"). Subject to
+the conditions below, the rights holders grant you a worldwide, royalty-free,
+non-exclusive license to use, run, copy, modify, build from, display,
+perform, publish, distribute and sell the Materials and adaptations,
+including in commercial projects and physical builds.
+
+2. Credit required for every use
+
+Every use under this license must carry the following credit, including
+the full name, project title and repository URL.
+
+    Zwe Nyi Nyar — AGAP (Arduino Guitar Auto Player)
+    https://github.com/sob3rnull/AGAP
+
+You may adapt punctuation and layout to your medium. The credit must be
+legible and reasonably easy for the relevant audience to find.
+
+* For private, internal or experimental use, keep the credit with the
+  working copy, device records or project notes for as long as you use it.
+  Keeping this file with an unmodified working copy is sufficient.
+  You do not need to publish private work or contact the maintainer.
+* For each public project, hosted service, demonstration, presentation,
+  video, publication or coursework submission using the Materials, include
+  the credit in its README, credits, interface, slides, description,
+  acknowledgments or references, as appropriate to that use.
+* For each physical build, include the credit on the device or with its
+  documentation. Supply the credit to anyone receiving that build.
+* For each distributed copy or adaptation, include the credit, this license
+  and existing author and copyright notices in the copy or accompanying
+  documentation. Identify modifications and retain these conditions for
+  the AGAP portions. Do not imply endorsement by the contributors.
+
+One persistent credit per project or device covers repeated runs. Each
+separately shared work or presentation must include its own credit.
+
+3. Limits
+
+This license grants only rights the contributors can grant. Third-party
+works, dependencies, institutional names, logos and trademarks remain
+subject to their own terms. Nothing here limits rights you have independently
+of this license, including applicable statutory exceptions. Permission
+under this license ends if you breach its conditions and resumes when you
+correct the breach.
+
+4. Disclaimer
+
+THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, INCLUDING
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
+TO THE EXTENT PERMITTED BY LAW, THE RIGHTS HOLDERS ARE NOT LIABLE FOR
+CLAIMS, DAMAGE OR LOSS ARISING FROM THE MATERIALS OR THEIR USE.

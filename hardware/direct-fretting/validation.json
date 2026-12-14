@@ -1,0 +1,160 @@
+{
+  "parts": {
+    "01-rail-left": {
+      "watertight": true,
+      "connected_components": 1,
+      "volume_mm3": 9000.868,
+      "size_mm": [
+        10.0,
+        180.0,
+        6.0
+      ]
+    },
+    "01-rail-right": {
+      "watertight": true,
+      "connected_components": 1,
+      "volume_mm3": 9000.868,
+      "size_mm": [
+        10.0,
+        180.0,
+        6.0
+      ]
+    },
+    "02-upper-clamp-nut-end": {
+      "watertight": true,
+      "connected_components": 1,
+      "volume_mm3": 3314.492,
+      "size_mm": [
+        82.0,
+        8.0,
+        10.0
+      ]
+    },
+    "03-lower-jaw-nut-end": {
+      "watertight": true,
+      "connected_components": 1,
+      "volume_mm3": 5705.391,
+      "size_mm": [
+        82.0,
+        12.0,
+        6.0
+      ]
+    },
+    "02-upper-clamp-body-end": {
+      "watertight": true,
+      "connected_components": 1,
+      "volume_mm3": 3314.492,
+      "size_mm": [
+        82.0,
+        8.0,
+        10.0
+      ]
+    },
+    "03-lower-jaw-body-end": {
+      "watertight": true,
+      "connected_components": 1,
+      "volume_mm3": 5705.391,
+      "size_mm": [
+        82.0,
+        12.0,
+        6.0
+      ]
+    },
+    "04-fret-1-six-socket-plate": {
+      "watertight": true,
+      "connected_components": 1,
+      "volume_mm3": 8096.946,
+      "size_mm": [
+        82.0,
+        25.999998092651367,
+        14.5
+      ]
+    },
+    "04-fret-2-six-socket-plate": {
+      "watertight": true,
+      "connected_components": 1,
+      "volume_mm3": 8096.945,
+      "size_mm": [
+        82.0,
+        26.0,
+        14.5
+      ]
+    },
+    "04-fret-3-six-socket-plate": {
+      "watertight": true,
+      "connected_components": 1,
+      "volume_mm3": 8096.728,
+      "size_mm": [
+        82.0,
+        26.0,
+        14.5
+      ]
+    },
+    "04-fret-4-six-socket-plate": {
+      "watertight": true,
+      "connected_components": 1,
+      "volume_mm3": 8096.34,
+      "size_mm": [
+        82.0,
+        26.0,
+        14.5
+      ]
+    },
+    "04-fret-5-six-socket-plate": {
+      "watertight": true,
+      "connected_components": 1,
+      "volume_mm3": 8095.979,
+      "size_mm": [
+        82.0,
+        26.0,
+        14.5
+      ]
+    },
+    "00-PRINT-FIRST-solenoid-fit-coupon": {
+      "watertight": true,
+      "connected_components": 1,
+      "volume_mm3": 1115.267,
+      "size_mm": [
+        15.0,
+        16.0,
+        14.5
+      ]
+    },
+    "05-height-shim-1mm": {
+      "watertight": true,
+      "connected_components": 1,
+      "volume_mm3": 65.049,
+      "size_mm": [
+        10.0,
+        10.0,
+        1.0
+      ]
+    },
+    "05-height-shim-2mm": {
+      "watertight": true,
+      "connected_components": 1,
+      "volume_mm3": 130.098,
+      "size_mm": [
+        10.0,
+        10.0,
+        2.0
+      ]
+    }
+  },
+  "assembly_objects": 11,
+  "assembly_bounds_mm": [
+    [
+      -41.0,
+      -2.0,
+      0.0
+    ],
+    [
+      41.0,
+      178.0,
+      54.0
+    ]
+  ],
+  "printed_part_intersections": [],
+  "physical_fit": "NOT TESTED",
+  "actuation": "NOT TESTED"
+}

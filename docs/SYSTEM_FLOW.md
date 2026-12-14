@@ -1,5 +1,7 @@
 # AGAP — Overview and System Flow
 
+> **Historical reference.** The [current firmware](../AGAP_Fretboard/README.md) uses ten solenoids on frets 1–3. Use its channel map and manual for the bench build. Earlier design assumptions and test results below apply to the versions described.
+
 ## In simple words
 
 AGAP (Automated Guitar Player) is a robot that plays a real guitar, so

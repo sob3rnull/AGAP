@@ -1,0 +1,43 @@
+[Script Info]
+Title: AGAP voiceover captions
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,28,&H00F4EDE1,&H00F4EDE1,&H00110E0B,&H00110E0B,0,0,0,0,100,100,0,0,1,2,0,2,255,35,10,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.63,0:00:06.63,Default,,0,0,0,,This is AGAP, an automated guitar player, built around a real guitar. The project
+Dialogue: 0,0:00:06.63,0:00:09.49,Default,,0,0,0,,combines a fret mechanism, servo picks, Arduino
+Dialogue: 0,0:00:09.49,0:00:12.88,Default,,0,0,0,,control, and software for choosing chords.
+Dialogue: 0,0:00:18.31,0:00:23.47,Default,,0,0,0,,The basic idea is simple. Choose a chord, calculate a playable fingering, press the
+Dialogue: 0,0:00:23.47,0:00:26.86,Default,,0,0,0,,required strings, and pluck the ones that should ring.
+Dialogue: 0,0:00:28.57,0:00:34.31,Default,,0,0,0,,These clips are from an earlier prototype. We assembled the actuator parts, worked
+Dialogue: 0,0:00:34.31,0:00:39.63,Default,,0,0,0,,through the wiring and repeatedly checked how the mechanism fitted against the guitar.
+Dialogue: 0,0:00:39.63,0:00:44.35,Default,,0,0,0,,That early work exposed the practical issues you only see once the hardware is in your
+Dialogue: 0,0:00:44.35,0:00:49.66,Default,,0,0,0,,hands. Alignment, clearance, and interaction between strings and moving parts.
+Dialogue: 0,0:01:22.41,0:01:27.89,Default,,0,0,0,,The design then evolved into the current bench build. A chord request goes to the
+Dialogue: 0,0:01:27.89,0:01:34.23,Default,,0,0,0,,controller, and the search uses the fret positions actually installed in the build,
+Dialogue: 0,0:01:34.23,0:01:38.92,Default,,0,0,0,,and the controller sends commands to the fret actuators and servo picks.
+Dialogue: 0,0:01:42.41,0:01:48.15,Default,,0,0,0,,Here is the pick assembly over the strings. Each servo position is part of the
+Dialogue: 0,0:01:48.15,0:01:50.85,Default,,0,0,0,,physical plucking mechanism. So the timing and angle
+Dialogue: 0,0:01:50.85,0:01:54.08,Default,,0,0,0,,matter as much as the software command.
+Dialogue: 0,0:02:09.18,0:02:15.46,Default,,0,0,0,,These wider views show the guitar, electronics, laptop, and mounted mechanism as one
+Dialogue: 0,0:02:15.46,0:02:21.51,Default,,0,0,0,,system. The controls have to account for both electrical drive and physical movement.
+Dialogue: 0,0:02:50.00,0:02:56.56,Default,,0,0,0,,Along the neck are the installed fret actuators. The current design is a bench build,
+Dialogue: 0,0:02:56.56,0:03:00.98,Default,,0,0,0,,so the next meaningful hardware step is careful tuning and listening to the actual
+Dialogue: 0,0:03:00.98,0:03:06.05,Default,,0,0,0,,notes. A command acknowledgement alone does not prove a clean chord.
+Dialogue: 0,0:03:34.44,0:03:37.82,Default,,0,0,0,,Now onto the software. This section uses the AGAP
+Dialogue: 0,0:03:37.82,0:03:40.75,Default,,0,0,0,,simulator with no physical guitar connected.
+Dialogue: 0,0:03:43.34,0:03:49.72,Default,,0,0,0,,In AGAP Stage, I connect to the local bridge, choose A minor, and see the returned
+Dialogue: 0,0:03:49.72,0:03:54.39,Default,,0,0,0,,fingering on the fretboard diagram. Then I switch to C and send a strum command.
+Dialogue: 0,0:04:10.28,0:04:18.86,Default,,0,0,0,,The setlist accepts a chord progression and tempo. Here I run C, G, A minor, F in
+Dialogue: 0,0:04:18.86,0:04:23.17,Default,,0,0,0,,simulation. Then I use STOP to cancel playback and release the outputs.
+Dialogue: 0,0:04:33.31,0:04:39.49,Default,,0,0,0,,The calibration page exposes individual actuator controls and status,
+Dialogue: 0,0:04:39.49,0:04:41.94,Default,,0,0,0,,which are useful during bench testing.
+Dialogue: 0,0:04:46.31,0:04:51.21,Default,,0,0,0,,AGAP now has a working software path and a physical bench build. The remaining proof
+Dialogue: 0,0:04:51.21,0:04:54.70,Default,,0,0,0,,is measured tuning and an audible test of the guitar itself.

@@ -1,0 +1,31 @@
+{
+  "units": "mm",
+  "guitar": "Cate QM612",
+  "strings": "steel",
+  "nut_to_fret_12_measured": 315,
+  "scale_length_calculated": 630,
+  "fret_positions_from_nut_calculated": [
+    35.36,
+    68.73,
+    100.24,
+    129.97,
+    158.03
+  ],
+  "solenoid": {
+    "body_length": 10,
+    "body_width": 7,
+    "body_height": 15,
+    "pole_protrusion_extended": 9,
+    "pole_protrusion_retracted": 5,
+    "stroke": 4,
+    "pole_axis": "Normal to 10 x 7 mm face, along 15 mm body dimension",
+    "pole_diameter": 4
+  },
+  "neck_width_fret_1": 44,
+  "neck_width_fret_5": 48,
+  "neck_depth_fret_1": 20,
+  "neck_depth_fret_5": 23,
+  "outer_string_centre_spread_fret_1": 36,
+  "outer_string_centre_spread_fret_5": 40,
+  "status": "Direct fretting v1 CAD generated from measured dimensions; physical fit and actuation untested."
+}

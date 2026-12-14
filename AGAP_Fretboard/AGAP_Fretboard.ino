@@ -6,7 +6,7 @@
   is solved against those positions, then the six servo picks sound its
   unmuted strings.
 
-    CHORD C   ->  x 3 x 0 x 0  ->  press 1 solenoid
+    CHORD C   ->  x 3 2 0 x 0  ->  press 2 solenoids
 
   The D8-D17 map and pick angles come from the local AGAP3.0.ino. Kick and
   full-drive hold current still needs measurement on this driver hardware.

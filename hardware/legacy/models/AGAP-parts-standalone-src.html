@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AGAP — 3D printed parts</title>
+<meta name="ext-resource-dependency" content="https://unpkg.com/three@0.184.0/build/three.core.js" data-resource-id="threeCore" />
+<meta name="ext-resource-dependency" content="https://unpkg.com/three@0.184.0/build/three.module.js" data-resource-id="threeMod" />
+<meta name="ext-resource-dependency" content="https://unpkg.com/three@0.184.0/examples/jsm/controls/OrbitControls.js" data-resource-id="orbit" />
+<meta name="ext-resource-dependency" content="https://unpkg.com/three@0.184.0/examples/jsm/exporters/OBJExporter.js" data-resource-id="objExp" />
+<meta name="ext-resource-dependency" content="https://unpkg.com/three@0.184.0/examples/jsm/exporters/GLTFExporter.js" data-resource-id="gltfExp" />
+<meta name="ext-resource-dependency" content="https://unpkg.com/three-mesh-bvh@0.8.3/build/index.module.js" data-resource-id="bvh" />
+<meta name="ext-resource-dependency" content="https://unpkg.com/three-bvh-csg@0.0.17/build/index.module.js" data-resource-id="csg" />
+<meta name="ext-resource-dependency" content="./three-d-stage.js" data-resource-id="stage" />
+<meta name="ext-resource-dependency" content="./agap-parts.js" data-resource-id="parts" />
+<meta name="ext-resource-dependency" content="./agap-cradle.js" data-resource-id="cradle" />
+<meta name="ext-resource-dependency" content="./agap-assembly.js" data-resource-id="assembly" />
+<meta name="ext-resource-dependency" content="./agap-context.js" data-resource-id="context" />
+<template id="__bundler_thumbnail" data-bg-color="#f4f2ee">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#f4f2ee"/>
+    <g stroke="#4a4b50" stroke-width="14" fill="none">
+      <circle cx="700" cy="440" r="150"/>
+      <circle cx="470" cy="440" r="106"/>
+      <rect x="120" y="410" width="250" height="60"/>
+      <path d="M300 590 h560 M340 590 v90 M820 590 v90 M240 680 h700"/>
+      <path d="M400 300 h420 M470 300 v70 M700 300 v70"/>
+    </g>
+    <g fill="#4a4b50">
+      <rect x="452" y="252" width="36" height="52"/>
+      <rect x="682" y="252" width="36" height="52"/>
+    </g>
+  </svg>
+</template>
+<style>
+  html, body { margin: 0; height: 100%; background: #f4f2ee; color: #2c2a27;
+    font: 12px/1.6 ui-monospace, "SF Mono", Menlo, monospace; }
+  #app { display: grid; grid-template-columns: 232px 1fr; height: 100vh; }
+  aside { overflow-y: auto; padding: 22px 18px 40px; border-right: 1px solid #e0dcd4; }
+  aside h1 { font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 4px; }
+  aside .sub { color: #948d84; margin: 0 0 20px; }
+  .grp { color: #948d84; letter-spacing: 0.08em; text-transform: uppercase; margin: 16px 0 6px; font-size: 10px; }
+  button.part { display: flex; gap: 10px; width: 100%; text-align: left; background: none; border: 0;
+    font: inherit; color: #2c2a27; padding: 4px 6px; cursor: pointer; border-radius: 3px; }
+  button.part:hover { background: #eae6de; }
+  button.part[aria-current="true"] { background: #2c2a27; color: #f4f2ee; }
+  button.part .id { width: 30px; flex: none; color: #948d84; }
+  button.part[aria-current="true"] .id { color: #b4ada2; }
+  main { position: relative; }
+  three-d-stage:not(:defined) { visibility: hidden; }
+  three-d-stage { display: block; width: 100%; height: 100vh; }
+  #meta { position: absolute; left: 26px; top: 24px; max-width: 300px; pointer-events: none; z-index: 5;
+    background: #f4f2ee; padding: 14px 16px 16px; border-radius: 3px; box-shadow: 0 0 0 1px #e0dcd4; }
+  #modes { position: absolute; right: 26px; top: 24px; z-index: 6; display: flex; gap: 6px; }
+  #modes button { font: inherit; border: 1px solid #d8d3ca; background: #f4f2ee; color: #56524d;
+    padding: 6px 14px; cursor: pointer; border-radius: 3px; white-space: nowrap; }
+  #modes button:hover { border-color: #948d84; }
+  #modes button[aria-current="true"] { background: #2c2a27; border-color: #2c2a27; color: #f4f2ee; }
+  #meta h2 { font-size: 14px; font-weight: 600; line-height: 1.4; letter-spacing: 0.05em; margin: 0 0 8px; }
+  #meta dl { display: grid; grid-template-columns: auto 1fr; gap: 1px 14px; margin: 0 0 12px; }
+  #meta dt { color: #948d84; }
+  #meta dd { margin: 0; }
+  #meta ul { margin: 0; padding-left: 14px; color: #56524d; }
+  a { color: #2c2a27; }
+  a:hover { color: #948d84; }
+  #listBtn { display: block; width: 100%; margin: 0 0 14px; padding: 7px 6px; text-align: left;
+    background: #2c2a27; color: #f4f2ee; border: 0; font: inherit; cursor: pointer; border-radius: 3px; }
+  #listBtn:hover { background: #56524d; }
+  #sheet { position: absolute; inset: 0; background: #f4f2ee; overflow-y: auto; padding: 34px 44px 60px;
+    display: none; z-index: 20; }
+  #sheet[data-open="true"] { display: block; }
+  #sheet h2 { font-size: 15px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 4px; }
+  #sheet .lede { color: #948d84; margin: 0 0 26px; max-width: 62ch; }
+  #sheet table { border-collapse: collapse; width: 100%; max-width: 1080px; }
+  #sheet th { text-align: left; font-weight: 600; color: #948d84; letter-spacing: 0.06em;
+    text-transform: uppercase; font-size: 10px; padding: 0 12px 6px 0; border-bottom: 1px solid #d8d3ca; }
+  #sheet td { padding: 7px 12px 7px 0; border-bottom: 1px solid #e8e4dc; vertical-align: top; }
+  #sheet td.qty { font-weight: 600; text-align: right; padding-right: 22px; white-space: nowrap; }
+  #sheet tr.grouprow td { background: #eae6de; color: #56524d; letter-spacing: 0.08em;
+    text-transform: uppercase; font-size: 10px; padding: 8px 12px 8px 0; }
+  #sheet tr.total td { border-bottom: 0; padding-top: 14px; font-weight: 600; }
+  #sheet .close { position: sticky; top: 0; float: right; background: #2c2a27; color: #f4f2ee;
+    border: 0; font: inherit; padding: 6px 14px; cursor: pointer; border-radius: 3px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside>
+    <h1>AGAP printed parts</h1>
+    <p class="sub">650mm classical · 30 models<br>↑ ↓ to step through</p>
+    <button id="listBtn" type="button">▤ Print list &amp; overview</button>
+    <nav id="nav"></nav>
+  </aside>
+  <main>
+    <div id="modes">
+      <button type="button" data-mode="print">Printed only</button>
+      <button type="button" data-mode="assembled">Assembled</button>
+    </div>
+    <div id="meta"></div>
+    <three-d-stage name="agap-part" autorotate></three-d-stage>
+    <div id="sheet"></div>
+  </main>
+</div>
+<script type="text/plain" id="__entry">
+import * as THREE from 'three';
+import { PARTS as BASE } from './agap-parts.js';
+import { CRADLE_PARTS } from './agap-cradle.js';
+import { ASSEMBLY_PARTS } from './agap-assembly.js';
+import { contextFor, whereFor } from './agap-context.js';
+const PARTS = [...ASSEMBLY_PARTS, ...CRADLE_PARTS, ...BASE];
+
+const stage = document.querySelector('three-d-stage');
+await stage.ready;
+
+const nav = document.getElementById('nav');
+const meta = document.getElementById('meta');
+let current = 0, lastGroup = '';
+let mode = localStorage.getItem('agap-mode') || 'print';
+const PRINTED = /petg|pla/i;
+const CACHE = {};
+
+PARTS.forEach((p, i) => {
+  if (p.group !== lastGroup) {
+    lastGroup = p.group;
+    const h = document.createElement('div');
+    h.className = 'grp';
+    h.textContent = p.group;
+    nav.appendChild(h);
+  }
+  const b = document.createElement('button');
+  b.className = 'part';
+  b.innerHTML = `<span class="id">${p.id}</span><span>${p.name}</span>`;
+  b.onclick = () => select(i);
+  p._btn = b;
+  nav.appendChild(b);
+});
+
+function select(i) {
+  current = i;
+  const p = PARTS[i];
+  sheet.dataset.open = 'false';
+  const isMock = /^Z/.test(p.id);
+
+  const wrap = new THREE.Group();
+  wrap.name = p.id + '_' + p.name.replace(/[^a-z0-9]+/gi, '_') + (isMock ? '' : '_' + mode);
+  // booleans are expensive; build each part once and reuse it across modes
+  CACHE[p.id] = CACHE[p.id] || p.build();
+  const part = CACHE[p.id].clone(true);
+  if (mode === 'print' && !isMock) {
+    // detach, don't hide: OBJExporter ignores mesh.visible, and Box3 would
+    // still frame the hardware. Removing keeps the export and the framing honest.
+    const drop = [];
+    part.traverse((o) => { if (o.isMesh && !PRINTED.test(o.material.name)) drop.push(o); });
+    drop.forEach((o) => o.removeFromParent());
+  }
+  // authored AND exported in millimetres: slicers read OBJ/STL as mm
+  wrap.add(part);
+  if (mode === 'assembled' && !isMock) {
+    const ctx = contextFor(p.id);
+    if (ctx) wrap.add(ctx);
+  }
+  wrap.updateMatrixWorld(true);
+  const bb = new THREE.Box3().setFromObject(wrap);
+  const c = bb.getCenter(new THREE.Vector3());
+  wrap.children.forEach((ch) => ch.position.set(-c.x, -bb.min.y, -c.z));
+
+  const slug = p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  stage.setAttribute('name', `${p.id}-${slug}${isMock ? '' : '-' + mode}`);
+  stage.setObject(wrap);
+
+  const where = whereFor(p.id);
+  meta.innerHTML = `<h2>${p.id} · ${p.name}</h2>
+    <dl><dt>quantity</dt><dd>${p.qty}</dd><dt>material</dt><dd>${p.mat}</dd></dl>
+    ${mode === 'assembled' && where
+      ? `<p style="margin:0 0 10px">${where}</p>
+         <p style="margin:0;color:#948d84">Translucent volumes are neighbouring parts and hardware — not printed.</p>`
+      : `<ul>${p.notes.map((n) => `<li>${n}</li>`).join('')}</ul>`}`;
+
+  PARTS.forEach((q) => q._btn.setAttribute('aria-current', String(q === p)));
+}
+
+const modeBar = document.getElementById('modes');
+function setMode(m) {
+  mode = m;
+  localStorage.setItem('agap-mode', m);
+  modeBar.querySelectorAll('button').forEach((b) =>
+    b.setAttribute('aria-current', String(b.dataset.mode === m)));
+  select(current);
+}
+modeBar.querySelectorAll('button').forEach((b) => {
+  b.onclick = () => setMode(b.dataset.mode);
+  b.setAttribute('aria-current', String(b.dataset.mode === mode));
+});
+
+addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); select((current + 1) % PARTS.length); }
+  if (e.key === 'ArrowUp') { e.preventDefault(); select((current - 1 + PARTS.length) % PARTS.length); }
+  if (e.key === 'Escape') sheet.dataset.open = 'false';
+});
+
+/* ---- print list: how many of each part to run off ---- */
+const QTY = {
+  'A1-F1': 6, 'A1-F2': 6, 'A1-F3': 6, A2: 12, A3: 8,
+  'A5-F1': 1, 'A5-F2': 1, 'A5-F3': 1, A6: 18, A7: 18, A8: 10,
+  B1: 6, B2: 3, B2b: 3, B3: 6,
+  D1: 1, D2: 1, D3: 12, D4: 1, D5: 1,
+  E1: 1, E2: 1, E3: 1,
+  F1: 5, F2: 3, F3: 2, F4: 5, F5: 1
+};
+const sheet = document.getElementById('sheet');
+const listBtn = document.getElementById('listBtn');
+
+function buildSheet() {
+  const rows = [];
+  let g = '', total = 0;
+  PARTS.filter((p) => QTY[p.id]).forEach((p) => {
+    if (p.group !== g) { g = p.group; rows.push(`<tr class="grouprow"><td colspan="5">${g}</td></tr>`); }
+    total += QTY[p.id];
+    const orient = p.notes.find((n) => /^print/i.test(n)) || '';
+    rows.push(`<tr><td>${p.id}</td><td>${p.name}</td><td class="qty">${QTY[p.id]}×</td>` +
+      `<td>${p.mat}</td><td>${p.notes[0]}${orient ? `<br><span style="color:#948d84">${orient}</span>` : ''}</td></tr>`);
+  });
+  rows.push(`<tr class="total"><td></td><td>Total parts to print</td>` +
+    `<td class="qty">${total}×</td><td colspan="2"></td></tr>`);
+  sheet.innerHTML = `<button class="close" type="button">Close</button>
+    <h2>Assembly overview &amp; print list</h2>
+    <p class="lede">18 solenoids fret at three stations (frets 1–3), 6 servos strum past the
+    soundhole. The guitar sits on three screw-adjusted points — one under the fretting station,
+    two under the lower bout — with two opposing lateral screws at the waist. The nut datum block
+    is a hard stop with no adjustment: all 18 finger positions reference it. Print E1 first and
+    prove ≥6N of fretting force before committing to the rest. PETG throughout, 4 perimeters,
+    40% infill.</p>
+    <table><thead><tr><th>ID</th><th>Part</th><th>Qty</th><th>Material</th>
+    <th>What it does / orientation</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+  sheet.querySelector('.close').onclick = () => (sheet.dataset.open = 'false');
+}
+listBtn.onclick = () => {
+  if (!sheet.innerHTML) buildSheet();
+  sheet.dataset.open = sheet.dataset.open === 'true' ? 'false' : 'true';
+};
+
+select(0);
+</script>
+<script>
+(function () {
+  var R = window.__resources || {};
+  var M = {};
+  function grab(id) {
+    var u = R[id];
+    if (!u) throw new Error('missing bundled resource: ' + id);
+    return fetch(u).then(function (r) { return r.text(); });
+  }
+  function blob(t) { return URL.createObjectURL(new Blob([t], { type: 'text/javascript' })); }
+  function sub(t, pairs) { (pairs || []).forEach(function (p) { t = t.split(p[0]).join(p[1]); }); return t; }
+  function step(id, pairs) { return grab(id).then(function (t) { M[id] = blob(sub(t, pairs)); }); }
+  var T = function () { return M.threeMod; };
+  function libs() {
+    return [["'three'", "'" + T() + "'"], ['"three"', '"' + T() + '"'],
+            ["'three-mesh-bvh'", "'" + M.bvh + "'"], ['"three-mesh-bvh"', '"' + M.bvh + '"'],
+            ["'three-bvh-csg'", "'" + M.csg + "'"], ['"three-bvh-csg"', '"' + M.csg + '"']];
+  }
+
+  step('threeCore')
+    .then(function () { return step('threeMod', [["'./three.core.js'", "'" + M.threeCore + "'"]]); })
+    .then(function () {
+      return Promise.all([step('orbit', libs()), step('objExp', libs()), step('gltfExp', libs())]);
+    })
+    .then(function () { return step('bvh', libs()); })
+    .then(function () { return step('csg', libs()); })
+    .then(function () { return step('parts', libs()); })
+    .then(function () { return step('context', libs()); })
+    .then(function () {
+      return step('cradle', libs().concat([["'./agap-parts.js'", "'" + M.parts + "'"]]));
+    })
+    .then(function () {
+      return step('assembly', libs().concat([
+        ["'./agap-parts.js'", "'" + M.parts + "'"],
+        ["'./agap-cradle.js'", "'" + M.cradle + "'"]]));
+    })
+    .then(function () {
+      return step('stage', [
+        ["import('three')", 'import("' + T() + '")'],
+        ["import('three/addons/controls/OrbitControls.js')", 'import("' + M.orbit + '")'],
+        ["import('three/addons/exporters/OBJExporter.js')", 'import("' + M.objExp + '")'],
+        ["import('three/addons/exporters/GLTFExporter.js')", 'import("' + M.gltfExp + '")']
+      ]);
+    })
+    .then(function () {
+      var s = document.createElement('script');
+      s.src = M.stage;
+      document.body.appendChild(s);
+      return new Promise(function (res) { s.onload = res; });
+    })
+    .then(function () {
+      var code = sub(document.getElementById('__entry').textContent, libs().concat([
+        ["'./agap-parts.js'", "'" + M.parts + "'"],
+        ["'./agap-cradle.js'", "'" + M.cradle + "'"],
+        ["'./agap-assembly.js'", "'" + M.assembly + "'"],
+        ["'./agap-context.js'", "'" + M.context + "'"]
+      ]));
+      var s = document.createElement('script');
+      s.type = 'module';
+      s.src = blob(code);
+      document.body.appendChild(s);
+    })
+    .catch(function (e) {
+      document.body.insertAdjacentHTML('afterbegin',
+        '<pre style="padding:24px;color:#a4443a">' + e.message + '</pre>');
+    });
+})();
+</script>
+</body>
+</html>

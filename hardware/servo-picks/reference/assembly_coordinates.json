@@ -1,0 +1,39 @@
+{
+  "units": "mm",
+  "datum": "Original base top Z=0; X across strings, Y along strings",
+  "positions": [
+    [
+      -25,
+      -32,
+      "E6"
+    ],
+    [
+      -5,
+      -32,
+      "D4"
+    ],
+    [
+      15,
+      -32,
+      "B2"
+    ],
+    [
+      -15,
+      32,
+      "A5"
+    ],
+    [
+      5,
+      32,
+      "G3"
+    ],
+    [
+      25,
+      32,
+      "e1"
+    ]
+  ],
+  "assumed_shaft_z": 34.4,
+  "assumed_string_plane_z": -2.0,
+  "nominal_string_pitch": 10
+}

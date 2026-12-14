@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A1 — Bell crank lever (fret 1)</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.184.0/build/three.module.js",
+    "three/addons/controls/OrbitControls.js": "https://unpkg.com/three@0.184.0/examples/jsm/controls/OrbitControls.js",
+    "three/addons/exporters/OBJExporter.js": "https://unpkg.com/three@0.184.0/examples/jsm/exporters/OBJExporter.js",
+    "three/addons/exporters/GLTFExporter.js": "https://unpkg.com/three@0.184.0/examples/jsm/exporters/GLTFExporter.js"
+  },
+  "integrity": {
+    "https://unpkg.com/three@0.184.0/build/three.module.js": "sha384-8FCZ1eVO6it4+pbec2aDtnTrwjWXZLJRC+MAGCIPDgsYnUrl/E0A2YlF8ioMKI/J",
+    "https://unpkg.com/three@0.184.0/build/three.core.js": "sha384-dw2ooPewaEIrAgl6oFDBmmBWCE9oW9LxRGcfwZ0hLvEprzo202wXl7vCYHRlSnOT",
+    "https://unpkg.com/three@0.184.0/examples/jsm/controls/OrbitControls.js": "sha384-4rziNxOBZKQ69i+w+f89KJ55TCYquwchVbByQwmaOeIOXdOU2PLDn3kOfXHwIJC9",
+    "https://unpkg.com/three@0.184.0/examples/jsm/exporters/OBJExporter.js": "sha384-nbwtoZENJD3Vq+ACK0CuGQdPMuDWHkamC2KJD70EV5nfg6jQjfppKOea07YJN+N3",
+    "https://unpkg.com/three@0.184.0/examples/jsm/exporters/GLTFExporter.js": "sha384-VofkvpG6HERhFCYbsUOHeNXBCqID2nfqkQqnVzE1jc/oPcz+qJ13ADdXH08hE+cQ"
+  }
+}
+</script>
+<style>
+  html, body { margin: 0; height: 100%; background: #f4f2ee; }
+  three-d-stage:not(:defined) { visibility: hidden; }
+  three-d-stage { display: block; width: 100vw; height: 100vh; }
+  #legend {
+    position: fixed; left: 24px; top: 24px; z-index: 5;
+    font: 11px/1.7 ui-monospace, "SF Mono", Menlo, monospace;
+    color: #2c2a27; letter-spacing: 0.02em; pointer-events: none;
+    max-width: 260px;
+  }
+  #legend h1 { font: 600 13px/1.4 ui-monospace, Menlo, monospace; margin: 0 0 10px; letter-spacing: 0.06em; text-transform: uppercase; }
+  #legend dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; margin: 0; }
+  #legend dt { color: #8a8580; }
+  #legend dd { margin: 0; }
+  #legend p { margin: 12px 0 0; color: #8a8580; }
+</style>
+</head>
+<body>
+<div id="legend">
+  <h1>A1 · Bell crank · Fret 1</h1>
+  <dl>
+    <dt>pivot bore</dt><dd>Ø3.1 (ream 3.0)</dd>
+    <dt>finger arm</dt><dd>20mm</dd>
+    <dt>solenoid arm</dt><dd>50mm</dd>
+    <dt>ratio</dt><dd>2.5 : 1</dd>
+    <dt>web</dt><dd>5mm, 6mm rib</dd>
+    <dt>fan offset</dt><dd>7mm lateral</dd>
+    <dt>pad</dt><dd>8 × 8, crown R20</dd>
+    <dt>material</dt><dd>PETG min.</dd>
+  </dl>
+  <p>Steel dowel and finger rod shown in grey — not printed.</p>
+</div>
+<three-d-stage name="A1-bell-crank-lever-fret1" autorotate></three-d-stage>
+<script src="./three-d-stage.js"></script>
+<script type="module">
+const stage = document.querySelector('three-d-stage');
+const { THREE } = await stage.ready;
+
+const MM = 0.001;
+const S = (v) => v * MM;
+
+const petg = new THREE.MeshStandardMaterial({ name: 'petg_charcoal', color: 0x4a4b50, roughness: 0.62, metalness: 0.05 });
+const steel = new THREE.MeshStandardMaterial({ name: 'steel_dowel', color: 0xb9bdc3, roughness: 0.34, metalness: 0.35 });
+const brass = new THREE.MeshStandardMaterial({ name: 'brass_grub_screw', color: 0xc3a052, roughness: 0.38, metalness: 0.35 });
+
+const lever = new THREE.Group();
+lever.name = 'A1_bell_crank_lever_fret1';
+
+const WEB = 5;              // web thickness (mm)
+const PIVOT_R = 4.55;       // boss outer radius
+const BORE_R = 1.55;        // Ø3.1 pivot bore
+const FING = 20;            // finger arm length
+const SOL = 50;             // solenoid arm length (pad contact radius)
+const FAN = 7;              // lateral fan offset at solenoid end
+
+function extrude(shape, depth, { centerZ = true } = {}) {
+  const g = new THREE.ExtrudeGeometry(shape, { depth: S(depth), bevelEnabled: false, curveSegments: 24 });
+  if (centerZ) g.translate(0, 0, -S(depth) / 2);
+  return g;
+}
+function add(name, geo, mat, pos = [0, 0, 0], parent = lever) {
+  const m = new THREE.Mesh(geo, mat);
+  m.name = name;
+  m.position.set(S(pos[0]), S(pos[1]), S(pos[2]));
+  m.castShadow = true; m.receiveShadow = true;
+  parent.add(m);
+  return m;
+}
+
+/* ---- pivot boss: ring, axis Z ---- */
+{
+  const s = new THREE.Shape();
+  s.absarc(0, 0, S(PIVOT_R), 0, Math.PI * 2, false);
+  const h = new THREE.Path();
+  h.absarc(0, 0, S(BORE_R), 0, Math.PI * 2, true);
+  s.holes.push(h);
+  add('pivot_boss', extrude(s, WEB), petg);
+}
+
+/* ---- finger arm web: pivot -> (-20, 0), waisted, with Ø2 spring anchor ---- */
+{
+  const s = new THREE.Shape();
+  s.moveTo(S(1.5), S(4.3));
+  s.quadraticCurveTo(S(-10), S(3.6), S(-FING), S(4.4));
+  s.lineTo(S(-FING), S(-4.4));
+  s.quadraticCurveTo(S(-10), S(-3.6), S(1.5), S(-4.3));
+  s.closePath();
+  const h = new THREE.Path();
+  h.absarc(S(-12), 0, S(1.0), 0, Math.PI * 2, true);   // spring anchor Ø2
+  s.holes.push(h);
+  add('finger_arm_web', extrude(s, WEB), petg);
+}
+
+/* ---- finger rod socket boss at arm tip: ring, axis Y, 8mm deep socket + cap ---- */
+{
+  const s = new THREE.Shape();
+  s.absarc(0, 0, S(4.5), 0, Math.PI * 2, false);
+  const h = new THREE.Path();
+  h.absarc(0, 0, S(BORE_R), 0, Math.PI * 2, true);
+  s.holes.push(h);
+  const g = extrude(s, 8, { centerZ: false });         // extruded along +Z, then stood up along Y
+  g.rotateX(Math.PI / 2);                              // depth now runs along -Y
+  const m = add('finger_socket_boss', g, petg, [-FING, 4.6, 0]);
+  m.geometry.computeBoundingBox();
+
+  const cap = new THREE.CylinderGeometry(S(4.5), S(4.5), S(3.2), 48);
+  add('finger_socket_cap', cap, petg, [-FING, 6.2, 0]);
+
+  const grub = new THREE.CylinderGeometry(S(1.5), S(1.5), S(10), 24);
+  grub.rotateZ(Math.PI / 2);
+  add('grub_screw_M3_finger', grub, brass, [-FING, 1.2, 0]);
+}
+
+/* ---- solenoid arm (fanned): web + rib + crowned contact pad ---- */
+const arm = new THREE.Group();
+arm.name = 'solenoid_arm_fanned';
+arm.rotation.x = Math.atan2(FAN, SOL);                 // 7mm lateral deviation at the far end
+lever.add(arm);
+
+{
+  const s = new THREE.Shape();
+  s.moveTo(S(4.5), S(-1.0));
+  s.lineTo(S(4.0), S(53));
+  s.lineTo(S(-4.0), S(53));
+  s.lineTo(S(-4.5), S(-1.0));
+  s.closePath();
+  add('solenoid_arm_web', extrude(s, WEB), petg, [0, 0, 0], arm);
+
+  // stiffening rib along the back edge: 6mm of in-plane width, 11mm thick (T-section)
+  const rib = new THREE.BoxGeometry(S(4.2), S(43), S(9));
+  add('solenoid_arm_rib', rib, petg, [-2.3, 23.5, 0], arm);
+
+  // contact pad 8 x 8, front face crowned R20
+  const pad = new THREE.Shape();
+  const CR = 20, HALF = 0.2;                           // arc half-angle -> ~8mm chord
+  pad.moveTo(S(3.0), S(-4.0));
+  const pts = [];
+  for (let i = 0; i <= 20; i++) {
+    const t = -HALF + (2 * HALF * i) / 20;
+    pts.push([S(-CR + 8 + CR * Math.cos(t)), S(CR * Math.sin(t))]);
+  }
+  pad.lineTo(pts[0][0], pts[0][1]);
+  pts.forEach(([x, y]) => pad.lineTo(x, y));
+  pad.lineTo(S(3.0), S(4.0));
+  pad.closePath();
+  add('plunger_contact_pad', extrude(pad, 8), petg, [0, 49, 0], arm);
+}
+
+/* ---- hardware (not printed) ---- */
+{
+  const dowel = new THREE.CylinderGeometry(S(1.5), S(1.5), S(22), 32);
+  dowel.rotateX(Math.PI / 2);
+  add('pivot_dowel_3mm_steel', dowel, steel);
+
+  const rod = new THREE.CylinderGeometry(S(1.5), S(1.5), S(34), 32);
+  add('finger_rod_3mm_steel', rod, steel, [-FING, -12, 0]);
+}
+
+/* ---- centre on origin, base at y = 0 ---- */
+lever.updateMatrixWorld(true);
+const box = new THREE.Box3().setFromObject(lever);
+const c = box.getCenter(new THREE.Vector3());
+lever.position.set(-c.x, -box.min.y, -c.z);
+
+stage.setObject(lever);
+</script>
+</body>
+</html>

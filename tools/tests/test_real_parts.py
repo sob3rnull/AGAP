@@ -1,8 +1,6 @@
 """Checks the claims in docs/HARDWARE_SPECS.md against the real design files.
 
-The .hvs and .stl files are 2-7 MB each and are not committed, so this suite only runs where
-they exist: point AGAP_PARTS_DIR at the folder, or keep them in Downloads/Telegram Desktop. On a
-machine without them (CI) every test is skipped, which is reported as a skip, not a pass.
+Use the bundled printer records by default. Set AGAP_PARTS_DIR to check another folder.
 """
 import math
 import os
@@ -19,7 +17,7 @@ DOCS = (HERE.parent.parent / "docs" / "HARDWARE_SPECS.md").read_text(encoding="u
 
 
 def parts_dir():
-    cands = [os.environ.get("AGAP_PARTS_DIR"), str(Path.home() / "Downloads" / "Telegram Desktop")]
+    cands = [os.environ.get("AGAP_PARTS_DIR"), HERE.parent.parent / "hardware" / "direct-fretting" / "STL-parts"]
     for c in cands:
         if c and (Path(c) / "01-rail-left.stl").exists():
             return Path(c)

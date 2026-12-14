@@ -1,5 +1,7 @@
 # Design decisions
 
+> **Historical reference.** The [current firmware](../AGAP_Fretboard/README.md) uses ten solenoids on frets 1–3. Use its channel map and manual for the bench build. Earlier design assumptions and test results below apply to the versions described.
+
 ## Evidence and interpretation
 
 Observed design: Mega firmware handles actuator timing while Python and the browser handle control. A simulated Arduino allows logic checks without a board. Retrospective trade-off: host tests improve reproducibility but cannot validate acoustic output or thermal behavior.

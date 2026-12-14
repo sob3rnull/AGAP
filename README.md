@@ -1,70 +1,67 @@
-# AGAP — Arduino Guitar Auto Player (Arduino Mega 2560)
+# AGAP · Arduino Guitar Auto Player
 
-A robot that plays a real guitar. **New here? Read [`docs/SYSTEM_FLOW.md`](docs/SYSTEM_FLOW.md)** for a plain-words overview and the system flow.
+AGAP plays a real acoustic guitar. An Arduino Mega 2560 searches for a fingering that fits the installed solenoids, presses the strings, then moves six servo picks. The sound comes from the guitar.
 
-**The current build fingers chords directly:** ten installed solenoids on frets 1–3, with Mega driver inputs D8–D17 and six servo picks on D2–D7. The on-board search only uses installed positions. Firmware and wiring: [`AGAP_Fretboard/`](AGAP_Fretboard/). The older 30-solenoid plan remains in the historical design docs.
+**Maintainer** [Zwe Nyi Nyar](https://github.com/sob3rnull) · University of Information Technology, Yangon
 
+[Five-minute showcase](showcase/AGAP_5_minute_showcase_with_labels.mp4) · [Project poster](showcase/poster_output/AGAP_UIT_Project_Show_2026_labeled_24x60in.pdf) · [Mechanical designs](hardware/) · [Firmware manual](AGAP_Fretboard/USER_MANUAL.md) · [License](LICENSE)
 
-**Testing:** `python agap.py selftest` runs every automated test, including the real sketches on a simulated Arduino. What that covers, the bugs it found, and the ordered bench-test checklist for the real robot are in [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md).
+![AGAP bench build with the fret mechanism, pick assembly and controller](showcase/poster_assets/full_setup_00047.jpg)
 
-**No board yet?** `python agap.py demo` builds the real firmware logic for your PC and starts the phone page on it, so you can click through the whole thing (needs `g++`; add `--http-port 8777` if 8080 is taken).
+## Required credit
 
-## Quick start (first time with the real board)
+This project is **source-available** under the [AGAP Attribution License](LICENSE). Every use requires the following credit.
 
+> Zwe Nyi Nyar — AGAP (Arduino Guitar Auto Player)<br>
+> https://github.com/sob3rnull/AGAP
+
+For private use, keep the credit with your copy or build records. For shared work, include it in each project's documentation, presentation, video, product or publication. Keep the license and contributor notices with copies. [CITATION.cff](CITATION.cff) provides citation metadata.
+
+## Try it without a guitar
+
+Use Python 3.11 or later and a C++14 compiler available as `g++`.
+
+```sh
+git clone https://github.com/sob3rnull/AGAP.git
+cd AGAP
+python -m pip install -r requirements.txt
+python agap.py demo
 ```
-pip install -r requirements.txt     # just pyserial
-python agap.py                      # menu  (on Windows: double-click agap.bat)
-```
 
-| Step | Menu item / command | What it does |
-|---|---|---|
-| 1 | `python agap.py flash` | Compile and upload the firmware to the Mega |
-| 2 | `python agap.py doctor` | Read-only check of the connection. Says what is wrong and how to fix it. Never moves anything |
-| 3 | `python agap.py bringup` | Guided first power-up: one pick arm / one solenoid at a time, you confirm each, and results are saved |
-| 4 | `python agap.py console` | Type `chord Em`, `seq C G Am F`, `stop`; replies shown live. Ctrl+C sends STOP |
-| 5 | `docs/TUNING_GUIDE.md` | Tune kick, hold and the pick angles, then `save` |
+Open [AGAP Stage](http://127.0.0.1:8080), paste the temporary token printed in the terminal, choose **Am**, then try **STOP**. Open [Calibration](http://127.0.0.1:8080/calibrate) to try a timed sequence. Press Ctrl+C in the terminal to exit.
 
-Every session is recorded in `logs/` (what was sent, what the board said). If
-something misbehaves, that transcript is the first thing to look at.
-`python agap.py selftest` runs every test on your computer. Wiring and the
-power-up order are in [`AGAP_Fretboard/USER_MANUAL.md`](AGAP_Fretboard/USER_MANUAL.md).
+The demo runs the firmware logic against a simulated Arduino. Without a compiler, use `python agap.py bridge --simulate` for a simplified simulation. Both modes leave physical hardware alone.
 
-- **[`tools/agap_control.cpp`](tools/agap_control.cpp) — the C++ command-line tool** (Windows, Linux, macOS, Raspberry Pi): `agap_control --port COM5 chord Bm` sends the chord and draws the fingering the board answered; strict argument checks; `--helper` for the earlier firmware. 212 unit checks + 15 end-to-end tests against the real firmware logic.
-- **[`AGAP_Fretboard/`](AGAP_Fretboard/) — current build (ten solenoids, frets 1–3).** Sparse on-board chord search, D8–D17 drivers, a six-coil limit, six servo picks and saved tuning. Compiles for the Mega and has passed a read-only check on this board; audible chord quality still needs bench testing.
-- **[`AGAP_HelperButton/`](AGAP_HelperButton/) — earlier design, kept for reference.** 10 solenoids press the buttons of a purchased chord helper. The part list for the final design no longer includes the helper.
-- **[`AGAP_Mega/`](AGAP_Mega/) — first design, kept for reference.** 18 solenoids on frets 1–3 with an on-board chord search.
-- **[`ChordAI/`](ChordAI/) — the "AI search engine software", standalone.** A plain-Python port of the barre-to-open chord search, with no robot/hardware needed at all — the original spec's requirement that the chord simplifier work on its own as a practice tool. Also does the reverse: name the chord from a fretted shape, then simplify it. 21 passing tests.
-- **[`bridge/`](bridge/) — remote control (fretboard and earlier helper modes).** A token-protected HTTP bridge with **AGAP Stage**, a phone page that draws the board's fingering. Try it without hardware using `python agap.py demo`. The calibrated sketch has been flashed to a Mega and one low E press/pluck returned firmware acknowledgments; physical note quality still needs the operator's check.
-- **Calibration page:** open `/calibrate` on the bridge to control each installed solenoid and pick, adjust kick/hold and pick angles, and run a written timed sequence. The bridge validates each step and STOP cancels playback.
+## How it works
 
-All three sketches compile clean against `arduino:avr:mega` (checked by `arduino-cli`, also in CI).
+1. [Stage or Calibration](bridge/) sends commands to a local Python bridge.
+2. The bridge checks the request and sends a serial command to the [Mega firmware](AGAP_Fretboard/).
+3. For a chord, the controller searches only the ten installed positions on frets 1–3. It can engage up to six solenoids at once.
+4. The servo picks pluck the selected strings. The browser displays the fingering reported by the controller.
 
-## Original 18-solenoid proposal: Arduino feasibility (historical)
+The bench prototype still needs acoustic tuning and repeatability checks. A successful command confirms that the controller responded. Assess note quality on the instrument.
 
-| Feature (from the project sheet) | Uno | Mega 2560 | How the sketch does it |
-|---|---|---|---|
-| 18 solenoids (6 strings × frets 1–3) | ✗ only 20 I/O pins in total | ✓ | D22–D29, D30–D37, D48–D49 via MOSFETs |
-| 6 servos for plucking/strumming | ✗ not enough pins left | ✓ | D2–D7, `Servo` lib (Timer5) |
-| Kick-and-hold PWM on all 18 coils | ✗ 6 PWM pins | ✓ | Timer2 ISR: 100 % kick, then ~30 % hold, at 7.8 kHz |
-| AI constraint search + cost function (barre → open) | ⚠ only 2 KB RAM | ✓ | Branch-and-bound DFS, finishes in a few ms |
-| Search engine usable without the robot | — | ✓ | `SHOW <chord>` on the board, or [`ChordAI/chord_ai.py`](ChordAI/chord_ai.py) on any PC with just Python |
-| Assistive mode (button / screen) | ⚠ | ✓ | A0–A4 buttons, Nextion on Serial2, phone over HC-05 on Serial1 |
-| Teaching mode (slow, repeated finger placement) | ⚠ | ✓ | Places one finger per beat, plays an arpeggio, then strums 4 times |
-| Real guitar sound, no guitar modification | ✓ | ✓ | Mechanical (cradle), so the board choice doesn't matter |
+## Working with hardware
 
-An Uno would need 2× PCA9685 or shift registers, and it has only one UART, which the PC and Bluetooth would have to share. Use the **Mega 2560**.
+Read the [manual](AGAP_Fretboard/USER_MANUAL.md) and [channel map](AGAP_Fretboard/README.md) first. The current build uses D2–D7 for picks and D8–D17 for solenoid drivers. **D14 corresponds to string 4, fret 2** in both the firmware and the [December standalone sketch](sketches/AGAP3.0/AGAP3.0.ino). Some earlier versions used string 1. Confirm your wiring and coil ratings before applying power. The current default is full hold duty.
 
-## Hardware notes
-- **Solenoid drivers:** for each coil, a logic-level MOSFET (IRLZ44N or IRLB8721), a 220 Ω gate resistor, a 10 k pull-down and a fast flyback diode (SS34 or 1N5819) across the coil. Don't use a ULN2803 if a kick draws more than 0.5 A.
-- **Power:** use a 12 V supply for the solenoids, sized for 6 kicks at once. Kicks are staggered by 4 ms. Power the servos from a separate 5–6 V, ≥3 A buck converter. Connect all grounds together.
-- **Don't use `tone()` or `analogWrite` on pins 9/10.** The solenoid PWM uses Timer2.
+Use `python agap.py` for the launcher or `python agap.py doctor` for a read-only check. Keep the HTTP bridge on a trusted network and keep its token private.
 
-## Serial commands (USB 115200, Bluetooth/Nextion 9600)
-```
-SHOW Bm          -> Bm -> x 2 0 x 0 x   (installed-position voicing only)
-CHORD F#m7       press + strum
-RAW x 3 x 0 x 0  explicit installed frets 6th..1st
-PROG C G Am F    load progression
-MODE TEACH | MODE ASSIST, NEXT, PREV, STRUM [D|U], STOP, STATUS
-TEMPO 40, HOLD 30, KICK 40, PLUCK 1-6 (calibration)
-```
+| Resource | What you'll find |
+| --- | --- |
+| [ChordAI](ChordAI/) | Standalone chord search in Python and JavaScript |
+| [Control tools](tools/) | Python and C++ controls, STL and print inspection |
+| [Hardware](hardware/) | 3MF assemblies, individual parts, design scripts, print records and earlier mechanisms |
+| [Sketch archive](sketches/) | Native reference and earlier servo experiments |
+| [Showcase](showcase/) | Video, captions, hardware photos, poster and poster generator |
+| [Earlier designs](docs/project-reference.md) | Five-fret proposal, [helper buttons](AGAP_HelperButton/) and [18-solenoid sketch](AGAP_Mega/) |
+
+## Verification
+
+Run `python agap.py selftest` with Python, g++ and Node.js installed. Run `node bridge/ui_logic_test.js` and `node bridge/calibrate_logic_test.js` for the browser logic. See the [test plan](docs/TEST_PLAN.md) for the distinction between software checks and bench testing.
+
+## Project history
+
+AGAP began as a UIT team project and was later revived for a showcase. Zwe Nyi Nyar maintains this standalone continuation. [winpyishanhtat](https://github.com/winpyishanhtat) contributed the earlier [AGAP-3.0 codebase](https://github.com/winpyishanhtat/AGAP-3.0). The imported history retains author credit with GitHub no-reply addresses. Historical documents refer to the original commit IDs.
+
+The servo mechanism interfaces with Jacob Stambaugh's AutoStrummer. See the [hardware notes](hardware/README.md#external-parts) for external parts and licensing boundaries.

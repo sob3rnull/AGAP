@@ -8,3 +8,14 @@ __pycache__/
 **/tests/test_agap_logic
 tools/*.exe
 logs/
+.env
+.env.*
+*.log
+*.tmp
+*.exe
+hardware/servo-picks/source/original_sources/
+hardware/servo-picks/retained_originals/
+hardware/servo-picks/print_parts/08_*
+hardware/servo-picks/reference/assembly_reference*
+hardware/servo-picks/reference/assembly_preview.glb
+hardware/servo-picks/assembly_overview.png

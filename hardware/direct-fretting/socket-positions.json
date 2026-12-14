@@ -1,0 +1,259 @@
+{
+  "coordinates": "X across centred neck; Y from nut toward body; Z from fingerboard surface",
+  "scale": 630,
+  "frets": [
+    35.35918301053308,
+    68.73380757158625,
+    100.23525839015987,
+    129.96866863001713,
+    158.03327078384532
+  ],
+  "sockets": [
+    {
+      "fret": 1,
+      "string_index_left_to_right": 1,
+      "x": -17.921743864786347,
+      "y": 30.55918301053308,
+      "wire_y": 35.35918301053308,
+      "offset_from_wire": 4.800000000000001
+    },
+    {
+      "fret": 1,
+      "string_index_left_to_right": 2,
+      "x": -10.625880099149619,
+      "y": 17.55918301053308,
+      "wire_y": 35.35918301053308,
+      "offset_from_wire": 17.8
+    },
+    {
+      "fret": 1,
+      "string_index_left_to_right": 3,
+      "x": -3.5843487729572687,
+      "y": 30.55918301053308,
+      "wire_y": 35.35918301053308,
+      "offset_from_wire": 4.800000000000001
+    },
+    {
+      "fret": 1,
+      "string_index_left_to_right": 4,
+      "x": 3.541960033049872,
+      "y": 17.55918301053308,
+      "wire_y": 35.35918301053308,
+      "offset_from_wire": 17.8
+    },
+    {
+      "fret": 1,
+      "string_index_left_to_right": 5,
+      "x": 10.75304631887181,
+      "y": 30.55918301053308,
+      "wire_y": 35.35918301053308,
+      "offset_from_wire": 4.800000000000001
+    },
+    {
+      "fret": 1,
+      "string_index_left_to_right": 6,
+      "x": 17.709800165249366,
+      "y": 17.55918301053308,
+      "wire_y": 35.35918301053308,
+      "offset_from_wire": 17.8
+    },
+    {
+      "fret": 2,
+      "string_index_left_to_right": 1,
+      "x": -18.465862434026914,
+      "y": 63.93380757158626,
+      "wire_y": 68.73380757158625,
+      "offset_from_wire": 4.799999999999997
+    },
+    {
+      "fret": 2,
+      "string_index_left_to_right": 2,
+      "x": -10.95235124069396,
+      "y": 50.93380757158626,
+      "wire_y": 68.73380757158625,
+      "offset_from_wire": 17.799999999999997
+    },
+    {
+      "fret": 2,
+      "string_index_left_to_right": 3,
+      "x": -3.693172486805382,
+      "y": 63.93380757158626,
+      "wire_y": 68.73380757158625,
+      "offset_from_wire": 4.799999999999997
+    },
+    {
+      "fret": 2,
+      "string_index_left_to_right": 4,
+      "x": 3.650783746897986,
+      "y": 50.93380757158626,
+      "wire_y": 68.73380757158625,
+      "offset_from_wire": 17.799999999999997
+    },
+    {
+      "fret": 2,
+      "string_index_left_to_right": 5,
+      "x": 11.07951746041615,
+      "y": 63.93380757158626,
+      "wire_y": 68.73380757158625,
+      "offset_from_wire": 4.799999999999997
+    },
+    {
+      "fret": 2,
+      "string_index_left_to_right": 6,
+      "x": 18.253918734489933,
+      "y": 50.93380757158626,
+      "wire_y": 68.73380757158625,
+      "offset_from_wire": 17.799999999999997
+    },
+    {
+      "fret": 3,
+      "string_index_left_to_right": 1,
+      "x": -18.979441974586198,
+      "y": 95.43525839015987,
+      "wire_y": 100.23525839015987,
+      "offset_from_wire": 4.799999999999997
+    },
+    {
+      "fret": 3,
+      "string_index_left_to_right": 2,
+      "x": -11.26049896502953,
+      "y": 82.43525839015987,
+      "wire_y": 100.23525839015987,
+      "offset_from_wire": 17.799999999999997
+    },
+    {
+      "fret": 3,
+      "string_index_left_to_right": 3,
+      "x": -3.7958883949172386,
+      "y": 95.43525839015987,
+      "wire_y": 100.23525839015987,
+      "offset_from_wire": 4.799999999999997
+    },
+    {
+      "fret": 3,
+      "string_index_left_to_right": 4,
+      "x": 3.7534996550098425,
+      "y": 82.43525839015987,
+      "wire_y": 100.23525839015987,
+      "offset_from_wire": 17.799999999999997
+    },
+    {
+      "fret": 3,
+      "string_index_left_to_right": 5,
+      "x": 11.38766518475172,
+      "y": 95.43525839015987,
+      "wire_y": 100.23525839015987,
+      "offset_from_wire": 4.799999999999997
+    },
+    {
+      "fret": 3,
+      "string_index_left_to_right": 6,
+      "x": 18.767498275049217,
+      "y": 82.43525839015987,
+      "wire_y": 100.23525839015987,
+      "offset_from_wire": 17.799999999999997
+    },
+    {
+      "fret": 4,
+      "string_index_left_to_right": 1,
+      "x": -19.464196510438974,
+      "y": 125.16866863001714,
+      "wire_y": 129.96866863001713,
+      "offset_from_wire": 4.799999999999997
+    },
+    {
+      "fret": 4,
+      "string_index_left_to_right": 2,
+      "x": -11.551351686541196,
+      "y": 112.16866863001714,
+      "wire_y": 129.96866863001713,
+      "offset_from_wire": 17.799999999999997
+    },
+    {
+      "fret": 4,
+      "string_index_left_to_right": 3,
+      "x": -3.892839302087794,
+      "y": 125.16866863001714,
+      "wire_y": 129.96866863001713,
+      "offset_from_wire": 4.799999999999997
+    },
+    {
+      "fret": 4,
+      "string_index_left_to_right": 4,
+      "x": 3.8504505621803977,
+      "y": 112.16866863001714,
+      "wire_y": 129.96866863001713,
+      "offset_from_wire": 17.799999999999997
+    },
+    {
+      "fret": 4,
+      "string_index_left_to_right": 5,
+      "x": 11.678517906263385,
+      "y": 125.16866863001714,
+      "wire_y": 129.96866863001713,
+      "offset_from_wire": 4.799999999999997
+    },
+    {
+      "fret": 4,
+      "string_index_left_to_right": 6,
+      "x": 19.252252810901993,
+      "y": 112.16866863001714,
+      "wire_y": 129.96866863001713,
+      "offset_from_wire": 17.799999999999997
+    },
+    {
+      "fret": 5,
+      "string_index_left_to_right": 1,
+      "x": -19.921743864786347,
+      "y": 153.2332707838453,
+      "wire_y": 158.03327078384532,
+      "offset_from_wire": 4.800000000000011
+    },
+    {
+      "fret": 5,
+      "string_index_left_to_right": 2,
+      "x": -11.82588009914962,
+      "y": 140.2332707838453,
+      "wire_y": 158.03327078384532,
+      "offset_from_wire": 17.80000000000001
+    },
+    {
+      "fret": 5,
+      "string_index_left_to_right": 3,
+      "x": -3.9843487729572686,
+      "y": 153.2332707838453,
+      "wire_y": 158.03327078384532,
+      "offset_from_wire": 4.800000000000011
+    },
+    {
+      "fret": 5,
+      "string_index_left_to_right": 4,
+      "x": 3.941960033049872,
+      "y": 140.2332707838453,
+      "wire_y": 158.03327078384532,
+      "offset_from_wire": 17.80000000000001
+    },
+    {
+      "fret": 5,
+      "string_index_left_to_right": 5,
+      "x": 11.95304631887181,
+      "y": 153.2332707838453,
+      "wire_y": 158.03327078384532,
+      "offset_from_wire": 4.800000000000011
+    },
+    {
+      "fret": 5,
+      "string_index_left_to_right": 6,
+      "x": 19.709800165249366,
+      "y": 140.2332707838453,
+      "wire_y": 158.03327078384532,
+      "offset_from_wire": 17.80000000000001
+    }
+  ],
+  "assumptions": [
+    "Equal string spacing with linear spread interpolation and extrapolation",
+    "Straight neck centreline",
+    "Socket axis centred in 10 x 7 mm body face",
+    "Neck contact pads need physical alignment check"
+  ]
+}

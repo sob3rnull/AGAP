@@ -24,6 +24,8 @@ jobs:
           python-version: "3.11"
       - name: G-code inspector, LH fit checker, and the C++ control tool against the real firmware logic
         run: python -m unittest test_hvs_inspect test_lh_fit test_deck_drawing test_stl_inspect test_real_parts test_control_e2e -v
+        env:
+          AGAP_PARTS_DIR: ${{ github.workspace }}/hardware/direct-fretting/STL-parts
         working-directory: tools/tests
 
   fretboard-tests:
@@ -98,7 +100,9 @@ jobs:
       - run: python -m unittest test_agap_bridge test_agap_ui -v
         working-directory: bridge
       - name: Phone page logic (Node, no browser needed)
-        run: node ui_logic_test.js
+        run: |
+          node ui_logic_test.js
+          node calibrate_logic_test.js
         working-directory: bridge
 
   bridge-end-to-end:

@@ -1,5 +1,7 @@
 # Printed hardware — what the .hvs files tell us
 
+> **Historical reference.** The [current firmware](../AGAP_Fretboard/README.md) uses ten solenoids on frets 1–3. Use its channel map and manual for the bench build. Earlier design assumptions and test results below apply to the versions described.
+
 Five `.hvs` files (G-code) were supplied before the final STL design above. They are **G-code for the 3DP-210F printer**
 (sliced with CubiEngine2, ABS, 0.2 mm layers), one per printed part. They
 are print instructions, not drawings, so everything below was **measured

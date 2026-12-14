@@ -1,8 +1,10 @@
 # Architecture
 
+> **Historical reference.** The [current firmware](../AGAP_Fretboard/README.md) uses ten solenoids on frets 1–3. Use its channel map and manual for the bench build. Earlier design assumptions and test results below apply to the versions described.
+
 Reviewed 29 November 2026 at `cae156b66077`.
 
-A team guitar automation project combining chord search, Arduino firmware, solenoid fretting and servo picking. This repository is a fork of winpyishanhtat/AGAP-3.0.
+A team guitar automation project combining chord search, Arduino firmware, solenoid fretting and servo picking. The reviewed snapshot came from a fork of winpyishanhtat/AGAP-3.0.
 
 ## Component and data flow
 

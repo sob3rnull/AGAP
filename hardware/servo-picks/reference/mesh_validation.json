@@ -1,0 +1,226 @@
+[
+  {
+    "part": "01_LH_base_adapter",
+    "quantity": 1,
+    "dimensions_mm": [
+      66.0,
+      42.0,
+      4.0
+    ],
+    "triangles": 1312,
+    "watertight": true,
+    "positive_volume": true,
+    "connected_shells": 1,
+    "note": "Flat underside down; retains original base screw axes."
+  },
+  {
+    "part": "01_RH_base_adapter",
+    "quantity": 1,
+    "dimensions_mm": [
+      66.0,
+      42.0,
+      4.0
+    ],
+    "triangles": 1312,
+    "watertight": true,
+    "positive_volume": true,
+    "connected_shells": 1,
+    "note": "Flat underside down; retains original base screw axes."
+  },
+  {
+    "part": "02_central_deck",
+    "quantity": 1,
+    "dimensions_mm": [
+      114.0,
+      112.0,
+      5.0
+    ],
+    "triangles": 6410,
+    "watertight": true,
+    "positive_volume": true,
+    "connected_shells": 1,
+    "note": "Flat underside down; nominal 10 mm string pitch, 50 mm outer span."
+  },
+  {
+    "part": "03_servo_pod",
+    "quantity": 6,
+    "dimensions_mm": [
+      18.0,
+      41.0,
+      32.0
+    ],
+    "triangles": 716,
+    "watertight": true,
+    "positive_volume": true,
+    "connected_shells": 1,
+    "note": "Flat base down; SG90-size horizontal-shaft cradle; retain with two 2.5 mm zip ties."
+  },
+  {
+    "part": "04_adjustable_pick_arm",
+    "quantity": 6,
+    "dimensions_mm": [
+      8.0,
+      35.0,
+      2.5
+    ],
+    "triangles": 1616,
+    "watertight": true,
+    "positive_volume": true,
+    "connected_shells": 1,
+    "note": "Flat down; M2 horn attachment at radius 6 and 11; clamp slots provide +/-2 mm depth adjustment."
+  },
+  {
+    "part": "05_pick_clamp_cap",
+    "quantity": 6,
+    "dimensions_mm": [
+      8.0,
+      15.0,
+      2.0
+    ],
+    "triangles": 822,
+    "watertight": true,
+    "positive_volume": true,
+    "connected_shells": 1,
+    "note": "Flat down; clamp a punched real pick strip using two M2 through-bolts."
+  },
+  {
+    "part": "06_single_pod_test_base",
+    "quantity": 1,
+    "dimensions_mm": [
+      24.0,
+      50.0,
+      5.0
+    ],
+    "triangles": 548,
+    "watertight": true,
+    "positive_volume": true,
+    "connected_shells": 1,
+    "note": "Optional bench fixture; not installed on guitar."
+  },
+  {
+    "part": "07_padded_leveling_foot",
+    "quantity": 4,
+    "dimensions_mm": [
+      14.0,
+      14.0,
+      6.0
+    ],
+    "triangles": 508,
+    "watertight": true,
+    "positive_volume": true,
+    "connected_shells": 1,
+    "note": "Flat down; add 2 mm felt/cork underneath. M4 screw head rests in recess."
+  },
+  {
+    "part": "08_LH Base",
+    "quantity": 1,
+    "dimensions_mm": [
+      66.335,
+      40.0,
+      13.0
+    ],
+    "triangles": 2452,
+    "watertight": true,
+    "positive_volume": true,
+    "connected_shells": 1,
+    "note": "Reoriented original. Base outer screw boss edge contacts fused with 0.1 mm overlap; 3.02 mm screw bore restored. Raw originals retained."
+  },
+  {
+    "part": "08_RH Base",
+    "quantity": 1,
+    "dimensions_mm": [
+      66.335,
+      40.0,
+      13.0
+    ],
+    "triangles": 2544,
+    "watertight": true,
+    "positive_volume": true,
+    "connected_shells": 1,
+    "note": "Reoriented original. Base outer screw boss edge contacts fused with 0.1 mm overlap; 3.02 mm screw bore restored. Raw originals retained."
+  },
+  {
+    "part": "08_Hole Slide 1",
+    "quantity": 1,
+    "dimensions_mm": [
+      70.601,
+      70.107,
+      11.0
+    ],
+    "triangles": 4034,
+    "watertight": true,
+    "positive_volume": true,
+    "connected_shells": 1,
+    "note": "Reoriented original. Base outer screw boss edge contacts fused with 0.1 mm overlap; 3.02 mm screw bore restored. Raw originals retained."
+  },
+  {
+    "part": "08_Hole Slide 2",
+    "quantity": 1,
+    "dimensions_mm": [
+      70.601,
+      70.107,
+      11.0
+    ],
+    "triangles": 4034,
+    "watertight": true,
+    "positive_volume": true,
+    "connected_shells": 1,
+    "note": "Reoriented original. Base outer screw boss edge contacts fused with 0.1 mm overlap; 3.02 mm screw bore restored. Raw originals retained."
+  },
+  {
+    "part": "08_Hole Clip 1",
+    "quantity": 1,
+    "dimensions_mm": [
+      13.574,
+      17.908,
+      19.5
+    ],
+    "triangles": 1320,
+    "watertight": true,
+    "positive_volume": true,
+    "connected_shells": 1,
+    "note": "Reoriented original. Base outer screw boss edge contacts fused with 0.1 mm overlap; 3.02 mm screw bore restored. Raw originals retained."
+  },
+  {
+    "part": "08_Hole Clip 2",
+    "quantity": 1,
+    "dimensions_mm": [
+      13.574,
+      17.908,
+      19.5
+    ],
+    "triangles": 1320,
+    "watertight": true,
+    "positive_volume": true,
+    "connected_shells": 1,
+    "note": "Reoriented original. Base outer screw boss edge contacts fused with 0.1 mm overlap; 3.02 mm screw bore restored. Raw originals retained."
+  },
+  {
+    "part": "08_Hole Clip 3",
+    "quantity": 1,
+    "dimensions_mm": [
+      13.574,
+      17.908,
+      19.5
+    ],
+    "triangles": 1320,
+    "watertight": true,
+    "positive_volume": true,
+    "connected_shells": 1,
+    "note": "Reoriented original. Base outer screw boss edge contacts fused with 0.1 mm overlap; 3.02 mm screw bore restored. Raw originals retained."
+  },
+  {
+    "part": "08_Hole Clip 4",
+    "quantity": 1,
+    "dimensions_mm": [
+      13.574,
+      17.908,
+      19.5
+    ],
+    "triangles": 1320,
+    "watertight": true,
+    "positive_volume": true,
+    "connected_shells": 1,
+    "note": "Reoriented original. Base outer screw boss edge contacts fused with 0.1 mm overlap; 3.02 mm screw bore restored. Raw originals retained."
+  }
+]
